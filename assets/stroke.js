@@ -9,6 +9,7 @@
   var text = document.getElementById("surface-text");
   var note = document.getElementById("surface-note");
   var clear = document.getElementById("surface-clear");
+  var hint = document.getElementById("draw-hint");   // the moving "draw here" invitation, if the page has one
   if (!canvas || !canvas.getContext) return;
 
   var context = canvas.getContext("2d");
@@ -88,6 +89,7 @@
     context.fillStyle = paint();
     add(event);
     clear.hidden = false;
+    if (hint) hint.classList.add("is-used");   // the visitor is drawing: the invitation has done its job
   });
 
   canvas.addEventListener("pointermove", function (event) {
@@ -118,6 +120,7 @@
     redraw();
     clear.hidden = true;
     text.textContent = note.dataset.hint;
+    if (hint) hint.classList.remove("is-used");
   });
 
   window.addEventListener("resize", resize);

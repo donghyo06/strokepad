@@ -12,54 +12,86 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="ko" href="../ko/privacy/">
-<link rel="stylesheet" href="../assets/site.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0C0D0F}
+a:hover{text-decoration-color:#D6FA4B !important}
+:focus-visible{outline:2px solid #D6FA4B;outline-offset:3px;border-radius:6px}
+.top nav a:hover{color:#ECEEE4 !important}
+.button:hover{background:#F6FFA6 !important;border-color:#F6FFA6 !important}
+.button.quiet:hover{background:transparent !important;border-color:#ECEEE4 !important}
+.button.pending:hover{border-color:#3A3D46 !important}
+.doc li::marker{color:#A3A796}
+.hero-stroke{animation:draw 1.3s cubic-bezier(.6,0,.25,1) .15s backwards}
+@keyframes draw{from{clip-path:inset(0 100% 0 0)}}
+@media (max-width:578px){
+.feature{grid-template-columns:1fr !important;gap:12.75px !important}
+.specimen{max-width:221px}
+.hero{padding-top:127.5px !important;padding-bottom:93.5px !important}
+.hero-stroke{width:120% !important;right:-34% !important;top:2% !important;opacity:.3 !important}
+.surface-note{left:clamp(21.25px, 5vw, 76.5px);text-align:left !important}
+}
+@media (prefers-reduced-motion:reduce){.hero-stroke{animation:none}}
+</style>
+<style>
+html{background:#0C0D0F;-webkit-text-size-adjust:100%}
+.skip{position:absolute;left:clamp(21.25px,5vw,76.5px);top:-68px;background:#D6FA4B;color:#0C0D0F;padding:8.5px 17px;border-radius:999px;text-decoration:none;z-index:10}
+.skip:focus{top:12.75px}
+#surface{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+.hero-stroke,.hero-copy,.surface-note,.draw-hint{pointer-events:none}
+.draw-hint.is-used{opacity:0 !important;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.hero-copy a,.hero-copy .button,.surface-note button{pointer-events:auto}
+.surface-note button{margin-left:12.75px;background:none;border:2px solid #3A3D46;border-radius:999px;color:#ECEEE4;font:inherit;padding:4.25px 13.6px;cursor:pointer}
+.surface-note button:hover{border-color:#ECEEE4}
+</style>
 </head>
-<body class="inner">
+<body>
 <a class="skip" href="#content">Skip to content</a>
-<header class="top">
-  <a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28">StrokePad</a>
-  <nav>
-    <a href="../support/">Support</a>
-    <a href="../privacy/" aria-current="page">Privacy</a>
-    <a href="../ko/privacy/" lang="ko" hreflang="ko">한국어</a>
+<div class="page inner" style="background: #0C0D0F; color: #ECEEE4; font: 17px/1.6 system-ui, -apple-system, 'Apple SD Gothic Neo', 'Segoe UI', 'Malgun Gothic', sans-serif; -webkit-text-size-adjust: 100%;">
+<header class="top" style="display: flex; align-items: center; justify-content: space-between; gap: 17px; padding: 18.7px clamp(21.25px, 5vw, 76.5px); position: relative; z-index: 3;">
+  <a class="brand" href="../" style="color: inherit; text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em; display: inline-flex; align-items: center; gap: 10.2px; font: 800 19.55px/1 ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; letter-spacing: -0.01em; text-decoration: none;"><img src="../assets/icon.svg" alt="" width="28" height="28" style="border-radius: 7px; display: block;">StrokePad</a>
+  <nav style="display: flex; gap: clamp(15.3px, 3vw, 29.75px); font-size: 15.98px;">
+    <a href="../support/" style="text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration: none; color: #A3A796; white-space: nowrap;">Support</a>
+    <a href="../privacy/" aria-current="page" style="text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration: none; white-space: nowrap; color: #ECEEE4;">Privacy</a>
+    <a href="../ko/privacy/" lang="ko" hreflang="ko" style="text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration: none; color: #A3A796; white-space: nowrap;">한국어</a>
   </nav>
 </header>
 <main id="content">
-<article class="doc">
-<h1>Privacy policy</h1>
-<p class="summary">StrokePad does not collect your data. Pen input goes from your iPad to your own Mac and nowhere else.</p><p class="effective">In effect from <time datetime="2026-12-09">December 9, 2026</time></p>
-<section><h2>What the apps handle</h2>
-<p>This policy covers StrokePad for iPad and StrokePad Helper for Mac.</p>
-<ul>
-<li>Pen input, meaning the position, pressure, tilt and hover of the Apple Pencil, the keys you press on the iPad&#x27;s screen, and pencil gestures. It travels from the iPad to your Mac over the USB cable or your local network, is used at once to move the pointer and press keys, and is not stored.</li>
-<li>Device details the two apps show each other: the name and model of the iPad, the pencil model you chose, the name of the Mac and the shape of its screen. They are used to show what is connected and to fit the hardware.</li>
-<li>Settings, a pairing code and a random identifier for pairing. The iPad keeps its own; the Mac keeps its settings and the codes of iPads it has paired with. They stay on the devices and go away when you delete the apps and their preferences.</li>
+<article class="doc" style="padding: clamp(34px, 6vw, 76.5px) clamp(21.25px, 5vw, 76.5px) 17px; max-width: calc(578px + 2 * clamp(21.25px, 5vw, 76.5px) + 102px);">
+<h1 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; margin: 0; text-wrap: balance; font-size: clamp(37.4px, 5vw, 57.8px); margin-bottom: 29.75px;">Privacy policy</h1>
+<p class="summary" style="margin: 0 0 1em; font: 700 22.95px/1.4 ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #D6FA4B; max-width: 578px;">StrokePad does not collect your data. Pen input goes from your iPad to your own Mac and nowhere else.</p><p class="effective" style="margin: 0 0 1em; max-width: 646px; color: #A3A796; font-size: 15.64px;">In effect from <time datetime="2026-12-09">December 9, 2026</time></p>
+<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">What the apps handle</h2>
+<p style="margin: 0 0 1em; max-width: 646px;">This policy covers StrokePad for iPad and StrokePad Helper for Mac.</p>
+<ul style="max-width: 646px; padding-left: 20.4px; margin: 0 0 1em;">
+<li style="margin-bottom: 0.55em;">Pen input, meaning the position, pressure, tilt and hover of the Apple Pencil, the keys you press on the iPad's screen, and pencil gestures. It travels from the iPad to your Mac over the USB cable or your local network, is used at once to move the pointer and press keys, and is not stored.</li>
+<li style="margin-bottom: 0.55em;">Device details the two apps show each other: the name and model of the iPad, the pencil model you chose, the name of the Mac and the shape of its screen. They are used to show what is connected and to fit the hardware.</li>
+<li style="margin-bottom: 0.55em;">Settings, a pairing code and a random identifier for pairing. The iPad keeps its own; the Mac keeps its settings and the codes of iPads it has paired with. They stay on the devices and go away when you delete the apps and their preferences.</li>
 </ul>
-<p>None of this is sent to us or to anyone else. The apps have no accounts, advertising, analytics or tracking, include no third-party code, and make no connections to the internet.</p></section>
-<section><h2>Permissions the apps ask for</h2>
-<ul>
-<li>Local Network, on the iPad and the Mac, so the two can find each other over Wi-Fi. A cable works without it.</li>
-<li>Accessibility, on the Mac, so StrokePad Helper can pass pen and key input to your apps. The helper does not read what you type or what is on your screen.</li>
+<p style="margin: 0 0 1em; max-width: 646px;">None of this is sent to us or to anyone else. The apps have no accounts, advertising, analytics or tracking, include no third-party code, and make no connections to the internet.</p></section>
+<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">Permissions the apps ask for</h2>
+<ul style="max-width: 646px; padding-left: 20.4px; margin: 0 0 1em;">
+<li style="margin-bottom: 0.55em;">Local Network, on the iPad and the Mac, so the two can find each other over Wi-Fi. A cable works without it.</li>
+<li style="margin-bottom: 0.55em;">Accessibility, on the Mac, so StrokePad Helper can pass pen and key input to your apps. The helper does not read what you type or what is on your screen.</li>
 </ul></section>
-<section><h2>What Apple shares with us</h2>
-<p>You buy the iPad app from Apple. We do not receive your name, Apple Account or payment details. Apple shows us sales totals and, only if you agreed to share them with developers, usage statistics and crash reports that do not identify you.</p></section>
-<section><h2>This website</h2>
-<p>The site sets no cookies and has no analytics. It is hosted by GitHub, which also serves the Mac helper download and, like any web host, processes the IP address of each request. GitHub&#x27;s privacy statement describes how.</p></section>
-<section><h2>When you write to us</h2>
-<p>If you email us, we use your address and what you wrote to answer you. We delete the correspondence when you ask, and otherwise within a year of the last message.</p></section>
-<section><h2>Children</h2>
-<p>The apps collect no data from anyone, of any age.</p></section>
-<section><h2>Your choices</h2>
-<p>You can ask what we hold about you and have it corrected or deleted. In practice that is only email you sent us.</p></section>
-<section><h2>Changes</h2>
-<p>If this policy changes, the new text and its date appear on this page before it takes effect.</p></section>
-<section><h2>Contact</h2><p>Questions about privacy: <a href="mailto:support@strokepad.com">support@strokepad.com</a></p><p><a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a></p></section>
+<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">What Apple shares with us</h2>
+<p style="margin: 0 0 1em; max-width: 646px;">You buy the iPad app from Apple. We do not receive your name, Apple Account or payment details. Apple shows us sales totals and, only if you agreed to share them with developers, usage statistics and crash reports that do not identify you.</p></section>
+<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">This website</h2>
+<p style="margin: 0 0 1em; max-width: 646px;">The site sets no cookies and has no analytics. It is hosted by GitHub, which also serves the Mac helper download and, like any web host, processes the IP address of each request. GitHub's privacy statement describes how.</p></section>
+<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">When you write to us</h2>
+<p style="margin: 0 0 1em; max-width: 646px;">If you email us, we use your address and what you wrote to answer you. We delete the correspondence when you ask, and otherwise within a year of the last message.</p></section>
+<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">Children</h2>
+<p style="margin: 0 0 1em; max-width: 646px;">The apps collect no data from anyone, of any age.</p></section>
+<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">Your choices</h2>
+<p style="margin: 0 0 1em; max-width: 646px;">You can ask what we hold about you and have it corrected or deleted. In practice that is only email you sent us.</p></section>
+<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">Changes</h2>
+<p style="margin: 0 0 1em; max-width: 646px;">If this policy changes, the new text and its date appear on this page before it takes effect.</p></section>
+<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">Contact</h2><p style="margin: 0 0 1em; max-width: 646px;">Questions about privacy: <a href="mailto:support@strokepad.com" style="color: inherit; text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em;">support@strokepad.com</a></p><p style="margin: 0 0 1em; max-width: 646px;"><a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" style="color: inherit; text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em;">GitHub General Privacy Statement</a></p></section>
 </article>
 </main>
-<footer class="bottom">
-  <p>Questions and problems: <a href="mailto:support@strokepad.com">support@strokepad.com</a></p>
-  <p class="marks">iPad, Apple Pencil, Mac, macOS, iPadOS and App Store are trademarks of Apple Inc. Blender is a trademark of the Blender Foundation. StrokePad is not affiliated with either.</p>
+<footer class="bottom" style="padding: 51px clamp(21.25px, 5vw, 76.5px) 59.5px; color: #A3A796; font-size: 14.96px;">
+  <p style="margin: 0 0 1em; max-width: 782px;">Questions and problems: <a href="mailto:support@strokepad.com" style="color: inherit; text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em;">support@strokepad.com</a></p>
+  <p class="marks" style="margin: 0 0 1em; max-width: 782px; font-size: 13.6px; margin-top: 21.25px;">iPad, Apple Pencil, Mac, macOS, iPadOS and App Store are trademarks of Apple Inc. Blender is a trademark of the Blender Foundation. StrokePad is not affiliated with either.</p>
 </footer>
-
+</div>
 </body>
 </html>
