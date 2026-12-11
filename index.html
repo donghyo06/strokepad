@@ -1,56 +1,146 @@
 <!doctype html>
-<html lang="en" class="paged">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StrokePad: use your iPad as a pen tablet for Mac and Windows</title>
 <meta name="description" content="StrokePad sends Apple Pencil pressure and tilt from your iPad to Mac and Windows apps, the way a pen tablet does. One-time purchase, free helper for Mac and Windows.">
-<meta name="theme-color" content="#0C0D0F">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="StrokePad: use your iPad as a pen tablet for Mac and Windows">
 <meta property="og:description" content="StrokePad sends Apple Pencil pressure and tilt from your iPad to Mac and Windows apps, the way a pen tablet does. One-time purchase, free helper for Mac and Windows.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0C0D0F}
-a:hover{text-decoration-color:#D6FA4B !important}
-:focus-visible{outline:2px solid #D6FA4B;outline-offset:3px;border-radius:6px}
-.top nav a:hover{color:#ECEEE4 !important}
-.button:hover{background:#F6FFA6 !important;border-color:#F6FFA6 !important}
-.button.quiet:hover{background:transparent !important;border-color:#ECEEE4 !important}
-.button.pending:hover{border-color:#3A3D46 !important}
-.doc li::marker{color:#A3A796}
-.hero-stroke{animation:draw 1.3s cubic-bezier(.6,0,.25,1) .15s backwards}
-@keyframes draw{from{clip-path:inset(0 100% 0 0)}}
-.draw-hint-ink{animation:hint-ink 2.8s linear infinite}
-.draw-hint-trace{animation:hint-trace 2.8s linear infinite}
-.draw-hint-pen{animation:hint-pen 2.8s linear infinite}
-@keyframes hint-ink{0%,76%{opacity:1}88%,100%{opacity:0}}
-@keyframes hint-trace{0%{stroke-dashoffset:62}9%{stroke-dashoffset:62;animation-timing-function:cubic-bezier(.45,0,.25,1)}46%,100%{stroke-dashoffset:0}}
-@keyframes hint-pen{0%{offset-distance:0%;opacity:0;transform:scale(.4)}9%{offset-distance:0%;opacity:1;transform:scale(1);animation-timing-function:cubic-bezier(.45,0,.25,1)}46%,76%{offset-distance:100%;opacity:1;transform:scale(1)}88%,100%{offset-distance:100%;opacity:0;transform:scale(1)}}
-@supports not (offset-path:path("M0 0")){.draw-hint-pen{display:none}}
-.hero{container-type:inline-size}
-.draw-hint{display:none}
-@container (min-width:1000px){.draw-hint{display:flex}}
-.reveal-on .reveal-item{opacity:0;translate:0 22px}
-.reveal-on .reveal-item.is-shown{opacity:1;translate:none;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1)}
-.paged .slide{min-height:100svh !important}
-.paged .slide:last-of-type{min-height:calc(100svh - var(--foot,0px)) !important}
-.snaps{scroll-snap-type:y mandatory}
-.snaps .slide{scroll-snap-align:start}
-.snaps .bottom{scroll-snap-align:end}
-@media (max-width:578px){
-.feature{grid-template-columns:1fr !important;gap:12.75px !important}
-.specimen{max-width:221px}
-.hero{padding-top:93.5px !important;padding-bottom:93.5px !important}
-.hero-stroke{width:120% !important;right:-34% !important;top:2% !important;opacity:.3 !important}
-.surface-note{left:clamp(21.25px, 5vw, 76.5px);text-align:left !important}
-}
-@media (prefers-reduced-motion:reduce){.hero-stroke,.draw-hint-ink,.draw-hint-trace,.draw-hint-pen{animation:none}}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url(assets/fonts/source-sans-3-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url(assets/fonts/source-sans-3-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 </style>
 <style>
-html{background:#0C0D0F;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;background:#000000}
+.hero-word{animation:hero-in 1s cubic-bezier(.2,.7,.2,1) .2s backwards}
+.hero-line{animation:hero-in 1s cubic-bezier(.2,.7,.2,1) .45s backwards}
+@keyframes hero-in{from{opacity:0;translate:0 10px}}
+@media (prefers-reduced-motion:reduce){.hero-word,.hero-line{animation:none}}
+:focus-visible{outline:2px solid #D6FA4B;outline-offset:3px}
+.get-title{animation:get-in 1s cubic-bezier(.2,.7,.2,1) .2s backwards}
+.get-card{animation:get-in .9s cubic-bezier(.2,.7,.2,1) backwards}
+.get-card:nth-child(1){animation-delay:.6s}
+.get-card:nth-child(2){animation-delay:.7s}
+.get-card:nth-child(3){animation-delay:.8s}
+@keyframes get-in{from{opacity:0;translate:0 10px}}
+.get-card{width:325px;height:175px;padding:25px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto;grid-template-areas:"name name" "need need" ". ." "go go";row-gap:6px}
+.get-name{grid-area:name}
+.get-need{grid-area:need}
+.get-button{grid-area:go;transition:background-color .15s,border-color .15s}
+.get-button:hover{background:#F6FFA6 !important;border-color:#F6FFA6 !important}
+.get-button:focus-visible{border-radius:999px}
+@media (max-width:1099px){
+.get-cards{flex-direction:column;align-items:center}
+.get-card{width:525px;height:100px;padding:0 25px;grid-template-rows:1fr auto auto 1fr;grid-template-areas:". go" "name go" "need go" ". go";row-gap:2px;column-gap:20px}
+.get-button{align-self:center;width:275px}
+}
+@media (max-width:560px){
+.get-card{width:325px;height:150px;padding:20px;grid-template-rows:auto 1fr auto;grid-template-areas:"name need" ". ." "go go";column-gap:12px}
+.get-need{align-self:baseline;text-align:right}
+.get-button{width:auto}
+.get-name{align-self:baseline}
+}
+@media (prefers-reduced-motion:reduce){.get-title,.get-card{animation:none}}
+.screen-2 .get-title,.screen-2 .get-card{animation:none}
+.screen-2.inert .get-card{pointer-events:none!important}
+body{overflow:hidden}
+.hs-scroller{scrollbar-width:none}
+.hs-scroller::-webkit-scrollbar{display:none}
+.hs-scroller:focus-visible{outline:none}
+.hs-view #dot-grid,.hs-view #dot-field{opacity:var(--dots,1)}
+.hw-view{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hw-inner{width:100%;max-width:1600px;padding:0 max(24px,8.9vw)}
+.hw-title{margin:0;font-family:'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-weight:900;font-size:clamp(34px,4.4vw,60px);line-height:1.06;letter-spacing:-.03em;color:#ECEEE4}
+.hw-split{display:flex;align-items:flex-start;gap:clamp(40px,7vw,96px);margin-top:clamp(28px,3.8vw,52px)}
+.hw-media{position:relative;flex:0 0 auto;width:min(42vw,640px);aspect-ratio:379/228;border-radius:20px;overflow:hidden;isolation:isolate}
+
+.hw-media::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(ellipse 64% 106% at 50% 46%,#28292D 0%,#141517 45%,#050505 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);opacity:var(--hw-shown,0)}
+.hw-stage-wrap{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.hw-copy{flex:1 1 0;min-width:0;max-width:470px;display:grid;padding-top:2px}
+.hw-slide{grid-area:1/1}
+.hw-slide h3{margin:0;display:flex;gap:14px;align-items:baseline;font-family:'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-weight:800;font-size:clamp(26px,2.6vw,34px);line-height:1.15;letter-spacing:-.015em;color:#ECEEE4}
+.hw-num{color:var(--hw-accent,#D6FA4B);font-variant-numeric:tabular-nums}
+.hw-slide p{margin:16px 0 0;font-family:'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-weight:400;font-size:19px;line-height:1.5;color:#C4C7BA;text-wrap:pretty}
+.hw-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;visibility:hidden;pointer-events:none}
+@media (max-width:860px){
+.hw-inner{padding:0 22px}
+.hw-title{font-size:32px}
+.hw-split{flex-direction:column;align-items:stretch;gap:24px;margin-top:22px}
+.hw-media{width:100%;border-radius:16px}
+.hw-slide h3{font-size:24px;gap:10px}
+.hw-slide p{font-size:16px;margin-top:10px}
+}
+.ap-wall{display:flex;flex-direction:column;gap:clamp(6px,1vw,14px);width:100%}
+.ap-mid{display:flex;align-items:center;padding-left:max(24px,8.9vw)}
+.ap-lead{flex:none;margin:0 14px 0 0;font-family:'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;font-weight:900;font-size:clamp(28px,3.4vw,46px);line-height:1.2;letter-spacing:-.03em;color:#ECEEE4;white-space:nowrap}
+.ap-band{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
+.ap-mid .ap-band{flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 10px,#000 46px,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,transparent 10px,#000 46px,#000 88%,transparent 100%)}
+.ap-track{display:flex;width:max-content;will-change:transform}
+.ap-set{display:flex;align-items:center;margin:0;padding:0;list-style:none}
+.ap-name{display:flex;align-items:center;white-space:nowrap;font-family:'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,46px);line-height:1.2;letter-spacing:-.015em;color:#52554D}
+.ap-main .ap-name{color:#A2A59A}
+.ap-far .ap-name{color:#3A3C36}
+.ap-name::after{content:"";display:block;width:6px;height:6px;margin:0 clamp(22px,2.8vw,40px);border-radius:50%;background:#2E302B}
+.ap-room.ap-calm .ap-wall>.ap-band{display:none}
+.ap-room.ap-calm .ap-mid{align-items:flex-start;padding-right:max(24px,8.9vw)}
+.ap-room.ap-calm .ap-mid .ap-band{-webkit-mask-image:none;mask-image:none}
+.ap-room.ap-calm .ap-track{width:auto}
+.ap-room.ap-calm .ap-set{flex-wrap:wrap;row-gap:6px}
+.ap-room.ap-calm .ap-set[aria-hidden]{display:none}
+.ap-room.ap-calm .ap-name:last-child::after{display:none}
+@media (max-width:640px){
+.ap-mid{display:contents}
+.ap-lead{order:-1;margin:0 0 4px;padding:0 22px;font-size:32px}
+.ap-mid .ap-band{flex:none;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
+.ap-name{font-size:26px}
+.ap-room.ap-calm .ap-mid .ap-band{padding:0 22px;box-sizing:border-box}
+}
+.ft-room{pointer-events:none;font-family:'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif}
+.ft-room a{pointer-events:auto;color:#A2A59A;text-decoration:none}
+.ft-room a:hover,.ft-room a:focus-visible{color:#ECEEE4;text-decoration:underline;text-underline-offset:.2em}
+.ft-room a[aria-current]{color:#ECEEE4}
+.ft-cols{display:grid;grid-template-columns:repeat(3,minmax(0,240px));column-gap:clamp(24px,4vw,64px);row-gap:36px;padding:0 max(24px,8.9vw)}
+.ft-col{justify-self:start}
+.ft-col h3{margin:0 0 16px;font-weight:700;font-size:16px;line-height:1.3;color:#ECEEE4}
+.ft-col ul{margin:0;padding:0;list-style:none}
+.ft-col li{margin:0 0 10px;font-weight:400;font-size:15px;line-height:1.35}
+.ft-legal{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;column-gap:48px;row-gap:12px;margin-top:clamp(56px,9vh,96px);padding:0 max(24px,8.9vw);font-size:12px;line-height:1.5;color:#6A6D64}
+.ft-legal p{margin:0}
+.ft-copy{display:flex;flex-wrap:wrap;gap:6px 10px;white-space:nowrap}
+.ft-copy a{color:#8A8D82}
+.ft-marks{flex:1 1 420px;max-width:720px}
+.ft-mark{margin-top:clamp(28px,5vh,56px);overflow:hidden;line-height:0}
+.ft-word{display:block;width:max-content;margin:0 auto;padding-right:.045em;font-weight:900;font-size:22vw;line-height:.8;letter-spacing:-.045em;color:#ECEEE4;white-space:nowrap;will-change:transform}
+@media (max-width:640px){
+.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 22px}
+.ft-legal{padding:0 22px;font-size:11px}
+}
+.d2>.hw-room,.d2>.ap-room{z-index:1;background:transparent!important;pointer-events:none}
+.d2 .ap-wall{pointer-events:auto}
+.d2 .hw-title,.d2 .hw-copy,.d2 .ap-wall,.d2 .ft-col,.d2 .ft-copy,.d2 .ft-marks{position:relative;isolation:isolate}
+.d2 .ap-note{isolation:isolate}
+.d2 .hw-title{width:fit-content}
+.d2 .hw-title::before,.d2 .hw-copy::before,.d2 .ap-wall::before,.d2 .ft-col::before,.d2 .ft-copy::before,.d2 .ft-marks::before{content:"";position:absolute;inset:-16px -22px;z-index:-1;background:rgba(0,0,0,.7);filter:blur(16px);pointer-events:none}
+.d2 .ap-wall::before{inset:-10px 0;background:rgba(0,0,0,.55)}
+.desk-cta{transition:background-color .2s ease,color .2s ease}.desk-cta:hover,.desk-cta:focus-visible{background-color:#ECEEE4;color:#0C0D0F!important;outline:none}
+.scroll-cue{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,56px);display:flex;justify-content:center;pointer-events:none}
+.scroll-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 18px 8px 13px;border-radius:999px;background:#141513;border:1px solid #3A3C36;color:#C4C7BA;font:600 15px/1.2 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;letter-spacing:.01em;white-space:nowrap;cursor:pointer;pointer-events:auto;opacity:0;animation:cue-in .6s ease 1.8s forwards}
+.scroll-chip:hover,.scroll-chip:focus-visible{color:#ECEEE4;border-color:#5A5D54}
+.scroll-chip:focus-visible{outline:2px solid #D6FA4B;outline-offset:3px}
+.scroll-chip svg{display:block;animation:cue-nod 1.8s ease-in-out 2.4s infinite}
+@keyframes cue-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes cue-nod{0%,100%{transform:translateY(-1.5px)}50%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.scroll-chip{animation:none;opacity:1}.scroll-chip svg{animation:none}}
+</style>
+<style>
+html{background:#000000;-webkit-text-size-adjust:100%}
 .skip{position:absolute;left:clamp(21.25px,5vw,76.5px);top:-68px;background:#D6FA4B;color:#0C0D0F;padding:8.5px 17px;border-radius:999px;text-decoration:none;z-index:10}
 .skip:focus{top:12.75px}
 #surface{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
@@ -59,259 +149,1299 @@ html{background:#0C0D0F;-webkit-text-size-adjust:100%}
 .hero-copy a,.hero-copy .button,.surface-note button{pointer-events:auto}
 .surface-note button{margin-left:12.75px;background:none;border:2px solid #3A3D46;border-radius:999px;color:#ECEEE4;font:inherit;padding:4.25px 13.6px;cursor:pointer}
 .surface-note button:hover{border-color:#ECEEE4}
+@supports (height:100dvh){
+.hs-scroller,.pv-scroller,.hs-view,.d2-layer,.hw-view{height:100dvh !important}
+.d2-layer{margin-bottom:-100dvh !important}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
-<div class="page home" style="color: #ECEEE4; font: 17px/1.6 system-ui, -apple-system, 'Apple SD Gothic Neo', 'Segoe UI', 'Malgun Gothic', sans-serif; -webkit-text-size-adjust: 100%; background: linear-gradient(#282A31, #0C0D0F min(782px, 87svh)) no-repeat #0C0D0F;">
-<header class="top" style="display: flex; align-items: center; justify-content: space-between; gap: 17px; padding: 18.7px clamp(21.25px, 5vw, 76.5px); position: relative; z-index: 3;">
-  <a class="brand" href="./" style="color: inherit; text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em; display: inline-flex; align-items: center; gap: 10.2px; font: 800 19.55px/1 ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; letter-spacing: -0.01em; text-decoration: none;"><img src="assets/icon.svg" alt="" width="28" height="28" style="border-radius: 7px; display: block;">StrokePad</a>
-  <nav style="display: flex; gap: clamp(15.3px, 3vw, 29.75px); font-size: 15.98px;">
-    <a href="support/" style="text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration: none; color: #A3A796; white-space: nowrap;">Support</a>
-    <a href="privacy/" style="text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration: none; color: #A3A796; white-space: nowrap;">Privacy</a>
-  </nav>
-</header>
-<main id="content">
-<section class="hero slide" style="position: relative; min-height: min(900px, 100svh); margin-top: -65.4px; padding: clamp(90px, 12svh, 130px) clamp(21.25px, 5vw, 76.5px); overflow: hidden; display: flex; flex-direction: column; justify-content: center;">
-<canvas id="surface" aria-hidden="true"></canvas>
-  
-  
-  <div class="hero-copy" style="position: relative; max-width: 680px;">
-    <h1 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; margin: 0; text-wrap: balance; font-size: clamp(42.5px, min(6.4vw, 9svh), 80.75px); margin-bottom: 25.5px;">Draw on your iPad. The stroke lands on your Mac or PC.</h1>
-    <p class="lede" style="margin: 0 0 1em; font-size: 19.72px; line-height: 1.55; max-width: 578px; margin-bottom: 29.75px;">StrokePad turns an iPad and Apple Pencil into a pen tablet for Mac and Windows apps.</p>
-    <p class="actions" style="margin: 0 0 1em; display: flex; flex-wrap: wrap; gap: 12.75px; margin-bottom: 15.3px;">
-      <a class="button" href="https://github.com/donghyo06/strokepad/releases/latest/download/StrokePad-Helper.dmg" style="text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em; display: inline-block; background: #D6FA4B; color: #0C0D0F; font: 700 17px/1.2 ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; padding: 14.45px 23.8px; border-radius: 999px; border: 2px solid #D6FA4B; text-decoration: none;">Download for Mac</a>
-      <a class="button" href="https://github.com/donghyo06/strokepad/releases/latest/download/StrokePad-Helper-Setup.exe" style="text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em; display: inline-block; background: #D6FA4B; color: #0C0D0F; font: 700 17px/1.2 ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; padding: 14.45px 23.8px; border-radius: 999px; border: 2px solid #D6FA4B; text-decoration: none;">Download for Windows</a>
-    </p>
-    <p class="terms" style="color: #A3A796; font-size: 15.3px; margin: 0;">StrokePad Helper for Mac and Windows is free. The iPad app is a one-time purchase with no subscription.</p>
-  </div>
-  <p class="surface-note" id="surface-note" style="position: absolute; right: clamp(21.25px, 5vw, 76.5px); bottom: 25.5px; margin: 0; color: #A3A796; font: 600 15.3px/1.3 ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-variant-numeric: tabular-nums; text-align: right;" data-hint="Drag across this space to draw." data-label="Pressure" data-mouse="A mouse has no pressure, so here slow means heavy."><span id="surface-text">Drag across this space to draw.</span>
-<button type="button" id="surface-clear" hidden>Clear</button></p>
-<div class="draw-hint" id="draw-hint" aria-hidden="true" style="position: absolute; left: 77.6%; top: 50%; transform: translate(-50%, -50%); align-items: center; gap: 8.5px; padding: 8.5px 22.1px 8.5px 11.9px; border-radius: 999px; background: #282A31; border: 1px solid #3A3D46; color: #ECEEE4; font: 600 16.15px/1.2 ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; white-space: nowrap;">
-  <span class="draw-hint-art" style="position: relative; display: block; flex: none; width: 60px; height: 32px;"><svg class="draw-hint-ink" width="60" height="32" viewBox="0 0 60 32" style="display: block; overflow: visible;"><defs><linearGradient id="draw-hint-reveal-lime" x1="9" y1="0" x2="50" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6FFA6"></stop><stop offset="0.55" stop-color="#D6FA4B"></stop><stop offset="1" stop-color="#AEEB12"></stop></linearGradient><mask id="draw-hint-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="32"><path class="draw-hint-trace" d="M8.73 23.7 L9 23 C11.5 16.5 13.5 12 17 12 C21 12 22.5 24 27 24 C35 24 43 18 50 10 L51.51 8.27" style="fill: none; stroke: #fff; stroke-width: 11; stroke-linejoin: round; stroke-dasharray: 62; stroke-dashoffset: 0;"></path></mask></defs><path d="M9.7 23.27 L10 22.5 L10.31 21.73 L10.63 20.96 L10.95 20.2 L11.28 19.44 L11.62 18.7 L11.97 17.96 L12.34 17.23 L12.73 16.53 L13.14 15.85 L13.58 15.2 L14.05 14.59 L14.55 14.05 L15.1 13.59 L15.67 13.25 L16.27 13.04 L16.88 12.97 L17.35 13.04 L17.79 13.32 L18.25 13.77 L18.68 14.34 L19.08 14.99 L19.45 15.68 L19.81 16.4 L20.16 17.14 L20.5 17.89 L20.84 18.65 L21.19 19.42 L21.55 20.19 L21.94 20.97 L22.36 21.75 L22.83 22.52 L23.38 23.3 L24.05 24.05 L24.91 24.73 L26.02 25.23 L27.2 25.38 L28.11 25.37 L29.02 25.32 L29.92 25.22 L30.81 25.08 L31.69 24.9 L32.56 24.69 L33.42 24.44 L34.26 24.16 L35.1 23.85 L35.92 23.51 L36.73 23.15 L37.52 22.77 L38.31 22.36 L39.08 21.93 L39.83 21.49 L40.58 21.03 L41.31 20.56 L42.03 20.07 L42.74 19.56 L43.44 19.05 L44.13 18.52 L44.81 17.98 L45.48 17.44 L46.15 16.88 L46.8 16.31 L47.44 15.74 L48.08 15.15 L48.7 14.56 L49.32 13.97 L49.94 13.36 L50.54 12.75 L51.14 12.14 L51.73 11.52 A2.3 2.3 0 0 0 48.27 8.48 L47.76 9.11 L47.24 9.73 L46.71 10.35 L46.18 10.96 L45.64 11.56 L45.09 12.15 L44.54 12.74 L43.97 13.32 L43.41 13.89 L42.83 14.45 L42.24 15 L41.65 15.54 L41.05 16.07 L40.44 16.58 L39.82 17.09 L39.19 17.58 L38.56 18.05 L37.91 18.51 L37.26 18.96 L36.59 19.38 L35.92 19.79 L35.23 20.18 L34.54 20.54 L33.84 20.88 L33.13 21.2 L32.41 21.49 L31.68 21.75 L30.94 21.98 L30.2 22.18 L29.45 22.34 L28.7 22.47 L27.94 22.56 L27.18 22.61 L26.71 22.6 L26.3 22.44 L25.84 22.12 L25.37 21.65 L24.92 21.09 L24.49 20.46 L24.08 19.79 L23.69 19.1 L23.31 18.38 L22.93 17.65 L22.55 16.9 L22.16 16.15 L21.76 15.4 L21.34 14.64 L20.88 13.89 L20.37 13.14 L19.76 12.41 L19 11.72 L18 11.19 L16.82 11.04 L15.79 11.21 L14.83 11.59 L13.99 12.14 L13.29 12.78 L12.68 13.48 L12.15 14.21 L11.68 14.96 L11.26 15.72 L10.87 16.49 L10.51 17.26 L10.16 18.04 L9.83 18.82 L9.51 19.6 L9.2 20.38 L8.9 21.17 L8.6 21.95 L8.3 22.73 A0.75 0.75 0 0 0 9.7 23.27 Z" mask="url(#draw-hint-reveal)" style="fill: url(#draw-hint-reveal-lime);"></path></svg><span class="draw-hint-pen" style="position: absolute; left: 0; top: 0; width: 0; height: 0; offset-path: path('M9 23 C11.5 16.5 13.5 12 17 12 C21 12 22.5 24 27 24 C35 24 43 18 50 10'); offset-rotate: 0deg; offset-distance: 100%;"><svg width="18" height="18" viewBox="-9 -9 18 18" style="position: absolute; left: -9px; top: -9px; overflow: visible;"><circle r="7.3" style="fill: none; stroke: #ECEEE4; stroke-opacity: 0.5; stroke-width: 1.4;"></circle><circle r="3.3" style="fill: #ECEEE4;"></circle></svg></span></span>
-  <span class="draw-hint-label">Draw here</span>
-</div></section>
-<section class="band slide" style="padding: min(clamp(59.5px, 8vw, 110.5px), 9svh) clamp(21.25px, 5vw, 76.5px); position: relative; min-height: min(900px, 100svh); display: flex; flex-direction: column; justify-content: center;">
-  <h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; margin: 0; text-wrap: balance; font-size: clamp(28.9px, 3.4vw, 40.8px); margin-bottom: 38.25px;">What your computer receives</h2>
-  <div class="features" style="display: grid; gap: 42.5px 59.5px; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(459px, 34%)), 1fr));">
-<div class="feature" style="display: grid; grid-template-columns: minmax(119px, 187px) 1fr; gap: 25.5px; align-items: start;"><div class="specimen"><svg viewBox="0 0 280 80" aria-hidden="true" style="display: block; width: 100%; height: auto; overflow: visible;"><path d="M10.5 40.6 L13.5 37.8 L16.4 35.1 L19.3 32.5 L22.2 29.9 L25.1 27.5 L28 25.2 L30.9 23.1 L33.8 21.2 L36.7 19.5 L39.6 18.1 L42.4 16.9 L45.3 16 L48.1 15.3 L51 15 L53.8 14.9 L56.6 15.1 L59.5 15.6 L62.3 16.4 L65.1 17.4 L68 18.7 L70.8 20.2 L73.7 22 L76.5 24 L79.4 26.2 L82.3 28.6 L85.1 31.1 L88 33.7 L90.9 36.4 L93.7 39.2 L96.6 42 L99.5 44.8 L102.4 47.6 L105.3 50.3 L108.2 52.9 L111.1 55.4 L114 57.8 L116.9 60 L119.9 62 L122.9 63.8 L125.9 65.3 L129 66.6 L132.1 67.7 L135.2 68.4 L138.4 68.9 L141.6 69 L144.8 68.8 L148.1 68.3 L151.3 67.5 L154.6 66.4 L157.8 65.1 L161 63.4 L164.2 61.6 L167.3 59.6 L170.5 57.4 L173.6 55 L176.7 52.5 L179.8 50 L182.9 47.4 L186 44.8 L189 42.1 L192 39.6 L195 37.1 L198 34.7 L200.9 32.4 L203.8 30.3 L206.6 28.5 L209.4 26.8 L212.1 25.3 L214.7 24.2 L217.2 23.2 L219.6 22.5 L221.9 22.1 L224.2 21.9 L226.3 21.9 L228.4 22.1 L230.6 22.6 L232.7 23.2 L234.9 24.1 L237.2 25.2 L239.5 26.5 L242 28 L244.5 29.8 L247 31.8 L249.6 33.9 L252.3 36.3 L255.1 38.8 L257.9 41.4 L260.7 44 L263.6 46.8 A9.3 9.3 0 0 0 276.4 33.2 L273.4 30.5 L270.4 27.7 L267.4 25 L264.3 22.3 L261.1 19.8 L257.9 17.4 L254.7 15.1 L251.3 13 L247.9 11.1 L244.4 9.5 L240.8 8.2 L237.2 7.1 L233.5 6.4 L229.8 6.1 L226 6.1 L222.4 6.5 L218.7 7.3 L215.2 8.4 L211.8 9.8 L208.5 11.4 L205.2 13.4 L202.1 15.5 L199 17.8 L196 20.3 L193 22.9 L190.1 25.6 L187.2 28.4 L184.4 31.3 L181.5 34.2 L178.7 37.1 L176 39.9 L173.2 42.7 L170.5 45.4 L167.7 48 L165 50.5 L162.3 52.7 L159.6 54.8 L157 56.7 L154.3 58.4 L151.7 59.8 L149.1 61 L146.5 61.9 L143.9 62.5 L141.3 62.9 L138.7 63.1 L136 62.9 L133.3 62.5 L130.6 61.8 L127.8 60.9 L125 59.7 L122.1 58.2 L119.3 56.5 L116.3 54.6 L113.4 52.4 L110.5 50.1 L107.5 47.7 L104.6 45.1 L101.6 42.5 L98.7 39.8 L95.7 37.1 L92.7 34.4 L89.8 31.8 L86.8 29.2 L83.8 26.7 L80.8 24.4 L77.8 22.2 L74.9 20.2 L71.9 18.5 L68.9 16.9 L65.9 15.6 L62.9 14.5 L59.9 13.8 L56.8 13.3 L53.8 13.1 L50.8 13.2 L47.8 13.6 L44.8 14.4 L41.8 15.3 L38.9 16.6 L35.9 18.1 L32.9 19.8 L30 21.8 L27 23.9 L24.1 26.2 L21.2 28.7 L18.2 31.3 L15.3 33.9 L12.4 36.7 L9.5 39.4 A0.8 0.8 0 0 0 10.5 40.6 Z" style="fill: #D6FA4B;"></path></svg></div><div><h3 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; margin: 0; text-wrap: balance; font-size: 20.4px; margin-bottom: 7.65px;">Pressure</h3><p style="color: #A3A796; margin: 0; max-width: 442px;">Press harder and the app gets more pressure, up to 240 readings a second. You choose how much force counts as full pressure and how soft the curve is.</p></div></div>
-<div class="feature" style="display: grid; grid-template-columns: minmax(119px, 187px) 1fr; gap: 25.5px; align-items: start;"><div class="specimen"><svg viewBox="0 0 280 80" aria-hidden="true" style="display: block; width: 100%; height: auto; overflow: visible;"><path d="M11.6 41.5 L13.8 39.2 L15.9 36.9 L18 34.6 L20.1 32.3 L22.1 30.2 L24 28.1 L26 26.1 L28.3 24.7 L30.7 23.7 L33 23 L35.2 22.6 L37.3 22.5 L39.3 22.7 L41.1 23.2 L42.7 23.8 L44.2 24.5 L45.5 25.3 L46.9 26.2 L48.4 27.1 L49.9 28.2 L51.5 29.3 L53.2 30.7 L55 32.2 L56.9 33.8 L58.8 35.6 L60.8 37.6 L62.9 39.7 L65 41.9 L67.1 44.1 L69.3 46.5 L71.5 48.8 L73.8 51.1 L76.1 53.4 L78.4 55.7 L80.8 57.9 L83.2 60 L85.8 61.9 L88.4 63.6 L91.1 65.2 L93.9 66.5 L96.8 67.4 L99.8 68.1 L102.8 68.3 L105.7 68.1 L108.5 67.4 L111.2 66.5 L113.7 65.2 L116 63.8 L118.2 62.2 L120.3 60.4 L122.4 58.6 L124.4 56.7 L126.6 54.9 L129 53.2 L131.4 51.4 L133.7 49.4 L136 47.2 L138.3 45 L140.5 42.7 L142.7 40.4 L144.9 38 L147 35.7 L149 33.5 L151.1 31.2 L153.1 29.1 L155 27 L157.1 25.4 L159.5 24.2 L161.8 23.3 L164.1 22.8 L166.3 22.6 L168.3 22.6 L170.2 22.9 L171.9 23.5 L173.4 24.2 L174.9 24.9 L176.2 25.7 L177.6 26.6 L179.1 27.6 L180.7 28.7 L182.3 30 L184.1 31.4 L185.9 33 L187.8 34.7 L189.8 36.6 L191.9 38.6 L193.9 40.8 L196.1 43 L198.2 45.3 L200.4 47.6 L202.6 50 L204.9 52.3 L207.2 54.6 L209.6 56.8 L212 58.9 L214.5 60.9 L217.1 62.8 L219.7 64.4 L222.5 65.9 L225.3 67 L228.3 67.8 L231.3 68.2 L234.2 68.2 L237.1 67.8 L239.9 67 L242.5 65.9 L244.9 64.5 L247.2 63 L249.3 61.3 L251.3 59.5 L253.4 57.7 L255.4 55.7 L257.8 54.1 L260.2 52.3 L262.6 50.4 L264.9 48.3 L267.2 46.1 L269.4 43.8 L271.6 41.5 A2.2 2.2 0 0 0 268.4 38.5 L266.2 40.8 L264.1 43.1 L262 45.4 L259.9 47.7 L257.9 49.8 L256 51.9 L254 53.9 L251.7 55.3 L249.3 56.3 L247 57 L244.8 57.4 L242.7 57.5 L240.7 57.3 L238.9 56.8 L237.3 56.2 L235.8 55.5 L234.5 54.7 L233.1 53.8 L231.6 52.9 L230.1 51.8 L228.5 50.7 L226.8 49.3 L225 47.8 L223.1 46.2 L221.2 44.4 L219.2 42.4 L217.1 40.3 L215 38.1 L212.9 35.9 L210.7 33.5 L208.5 31.2 L206.2 28.9 L203.9 26.6 L201.6 24.3 L199.2 22.1 L196.8 20 L194.2 18.1 L191.6 16.4 L188.9 14.8 L186.1 13.5 L183.2 12.6 L180.2 11.9 L177.2 11.7 L174.3 11.9 L171.5 12.6 L168.8 13.5 L166.3 14.8 L164 16.2 L161.8 17.8 L159.7 19.6 L157.6 21.4 L155.6 23.3 L153.4 25.1 L151 26.8 L148.6 28.6 L146.3 30.6 L144 32.8 L141.7 35 L139.5 37.3 L137.3 39.6 L135.1 42 L133 44.3 L131 46.5 L128.9 48.8 L126.9 50.9 L125 53 L122.9 54.6 L120.5 55.8 L118.2 56.7 L115.9 57.2 L113.7 57.4 L111.7 57.4 L109.8 57.1 L108.1 56.5 L106.6 55.8 L105.1 55.1 L103.8 54.3 L102.4 53.4 L100.9 52.4 L99.3 51.3 L97.7 50 L95.9 48.6 L94.1 47 L92.2 45.3 L90.2 43.4 L88.1 41.4 L86.1 39.2 L83.9 37 L81.8 34.7 L79.6 32.4 L77.4 30 L75.1 27.7 L72.8 25.4 L70.4 23.2 L68 21.1 L65.5 19.1 L62.9 17.2 L60.3 15.6 L57.5 14.1 L54.7 13 L51.7 12.2 L48.7 11.8 L45.8 11.8 L42.9 12.2 L40.1 13 L37.5 14.1 L35.1 15.5 L32.8 17 L30.7 18.7 L28.7 20.5 L26.6 22.3 L24.6 24.3 L22.2 25.9 L19.8 27.7 L17.4 29.6 L15.1 31.7 L12.8 33.9 L10.6 36.2 L8.4 38.5 A2.2 2.2 0 0 0 11.6 41.5 Z" style="fill: #D6FA4B;"></path></svg></div><div><h3 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; margin: 0; text-wrap: balance; font-size: 20.4px; margin-bottom: 7.65px;">Tilt</h3><p style="color: #A3A796; margin: 0; max-width: 442px;">Lean the pencil and the computer gets the angle, left to right and front to back. Apps that read tilt respond to it.</p></div></div>
-<div class="feature" style="display: grid; grid-template-columns: minmax(119px, 187px) 1fr; gap: 25.5px; align-items: start;"><div class="specimen"><svg viewBox="0 0 280 80" aria-hidden="true" style="display: block; width: 100%; height: auto; overflow: visible;"><path class="travel" d="M10 40 L14.7 36.3 L19.5 32.6 L24.2 29.2 L29 25.9 L33.7 22.9 L38.5 20.3 L43.2 18.1 L48 16.3 L52.7 15 L57.5 14.2 L62.2 14 L67 14.3 L71.7 15.1 L76.5 16.4 L81.2 18.3 L86 20.5 L90.7 23.2 L95.5 26.2 L100.2 29.5 L105 33 L109.7 36.6 L114.5 40.4 L119.2 44.1" style="fill: none; stroke: #A3A796; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 0.1 8;"></path><circle class="landing" cx="119.2" cy="44.1" r="7" style="fill: none; stroke: #D6FA4B; stroke-width: 2.4;"></circle><path d="M118.3 45.3 L120.8 47.2 L123.4 49.2 L126 51.1 L128.5 53 L131.1 54.8 L133.6 56.5 L136.2 58.2 L138.8 59.7 L141.4 61.2 L143.9 62.6 L146.5 63.8 L149.2 64.9 L151.8 65.9 L154.4 66.8 L157.1 67.5 L159.8 68.1 L162.4 68.5 L165.2 68.7 L167.9 68.8 L170.6 68.7 L173.4 68.5 L176.1 68.1 L178.9 67.5 L181.6 66.8 L184.4 66 L187.2 65 L189.9 63.9 L192.7 62.6 L195.4 61.3 L198.1 59.8 L200.9 58.2 L203.6 56.6 L206.3 54.9 L209 53.1 L211.7 51.2 L214.3 49.4 L217 47.5 L219.7 45.6 L222.3 43.7 L224.9 41.8 L227.5 39.9 L230.1 38.1 L232.7 36.3 L235.2 34.5 L237.8 32.9 L240.3 31.3 L242.7 29.8 L245.2 28.4 L247.6 27.1 L250 26 L252.3 24.9 L254.6 24 L256.9 23.2 L259.2 22.5 L261.4 22 L263.6 21.5 L265.7 21.2 L267.9 21.1 L270.2 21 A7 7 0 0 0 269.8 7 L267 7.1 L264.1 7.4 L261.1 7.8 L258.2 8.5 L255.3 9.3 L252.4 10.3 L249.6 11.4 L246.8 12.7 L244 14.1 L241.3 15.6 L238.6 17.2 L235.9 19 L233.3 20.8 L230.7 22.7 L228.1 24.6 L225.5 26.6 L223 28.7 L220.5 30.7 L218 32.8 L215.5 35 L213 37.1 L210.5 39.1 L208.1 41.2 L205.6 43.2 L203.2 45.2 L200.8 47.1 L198.4 49 L196 50.8 L193.6 52.4 L191.2 54 L188.9 55.5 L186.5 56.9 L184.1 58.1 L181.8 59.2 L179.4 60.2 L177.1 61.1 L174.7 61.8 L172.4 62.4 L170 62.8 L167.6 63.1 L165.3 63.3 L162.9 63.3 L160.4 63.1 L158 62.8 L155.5 62.4 L153.1 61.8 L150.6 61 L148.1 60.1 L145.6 59.1 L143.1 57.9 L140.5 56.6 L138 55.2 L135.4 53.7 L132.9 52.1 L130.3 50.4 L127.8 48.6 L125.2 46.8 L122.7 44.8 L120.1 42.9 A1.5 1.5 0 0 0 118.3 45.3 Z" style="fill: #D6FA4B;"></path></svg></div><div><h3 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; margin: 0; text-wrap: balance; font-size: 20.4px; margin-bottom: 7.65px;">Hover</h3><p style="color: #A3A796; margin: 0; max-width: 442px;">On iPads that sense Apple Pencil above the glass, the cursor follows before the tip touches. On other iPads a light touch moves the cursor and a firmer press draws.</p></div></div>
-<div class="feature" style="display: grid; grid-template-columns: minmax(119px, 187px) 1fr; gap: 25.5px; align-items: start;"><div class="specimen"><svg viewBox="0 0 280 80" aria-hidden="true" style="display: block; width: 100%; height: auto; overflow: visible;"><rect class="strip" x="2" y="2" width="276" height="63.6" rx="16.3" style="fill: #1D1E22;"></rect><g transform="translate(9.26 9.26) scale(0.908)"><rect class="cap" width="66" height="54" rx="12" style="fill: #33353C;"></rect><path d="M37.5 29.5 V15.2 A3.8 3.8 0 0 0 29.9 15.2 V15.6" style="fill: none; stroke: #ECEEE4; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round;"></path><path d="M26.9 15.5 H32.9 L29.9 18.7 Z" style="fill: #ECEEE4; stroke: #ECEEE4; stroke-width: 0.7; stroke-linejoin: round;"></path><text x="33" y="44.6" text-anchor="middle" style="fill: #ECEEE4; fill-opacity: 0.7; font: 400 10px system-ui, -apple-system, 'Apple SD Gothic Neo', 'Segoe UI', 'Malgun Gothic', sans-serif;">Undo</text></g><g transform="translate(76.46 9.26) scale(0.908)"><rect class="cap" width="66" height="54" rx="12" style="fill: #33353C;"></rect><path d="M28.5 29.5 V15.2 A3.8 3.8 0 0 1 36.1 15.2 V15.6" style="fill: none; stroke: #ECEEE4; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round;"></path><path d="M33.1 15.5 H39.1 L36.1 18.7 Z" style="fill: #ECEEE4; stroke: #ECEEE4; stroke-width: 0.7; stroke-linejoin: round;"></path><text x="33" y="44.6" text-anchor="middle" style="fill: #ECEEE4; fill-opacity: 0.7; font: 400 10px system-ui, -apple-system, 'Apple SD Gothic Neo', 'Segoe UI', 'Malgun Gothic', sans-serif;">Redo</text></g><g transform="translate(143.65 9.26) scale(0.908)"><rect class="cap" width="66" height="54" rx="12" style="fill: #33353C;"></rect><path d="M35.6 13.8 H31.4 V30.6 H35.6" style="fill: none; stroke: #ECEEE4; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;"></path><text x="33" y="44.6" text-anchor="middle" style="fill: #ECEEE4; fill-opacity: 0.7; font: 400 10px system-ui, -apple-system, 'Apple SD Gothic Neo', 'Segoe UI', 'Malgun Gothic', sans-serif;">Brush −</text></g><g transform="translate(210.84 9.26) scale(0.908)"><rect class="cap" width="66" height="54" rx="12" style="fill: #33353C;"></rect><path d="M30.4 13.8 H34.6 V30.6 H30.4" style="fill: none; stroke: #ECEEE4; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;"></path><text x="33" y="44.6" text-anchor="middle" style="fill: #ECEEE4; fill-opacity: 0.7; font: 400 10px system-ui, -apple-system, 'Apple SD Gothic Neo', 'Segoe UI', 'Malgun Gothic', sans-serif;">Brush +</text></g></svg></div><div><h3 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; margin: 0; text-wrap: balance; font-size: 20.4px; margin-bottom: 7.65px;">Keys under your other hand</h3><p style="color: #A3A796; margin: 0; max-width: 442px;">Undo, redo and brush size sit along the edge of the iPad. Shift, Control and the other modifier keys stay on your keyboard and work mid-stroke. Double-tap or squeeze the pencil to press a shortcut you pick.</p></div></div>
-  </div>
+<div class="hs-scroller" tabindex="0" style="position: relative; height: 100vh; overflow-x: hidden; overflow-y: auto; background: #000000; overscroll-behavior: contain; outline: none;">
+<div class="hs-room" style="position: relative; height: 340vh;">
+<div class="hs-view" style="position: sticky; top: 0; height: 100vh; overflow: hidden;">
+<div class="hs-photo-box" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none;">
+<img class="hs-photo" src="assets/images/desk.jpg" alt="" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 100%; height: auto; max-width: none; transform-origin: 50% 100%; opacity: 0;">
+</div>
+<div class="motion-bg" style="position: relative; height: 100%; overflow: hidden;">
+<canvas id="dot-grid" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"></canvas>
+<canvas id="dot-field" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y;"></canvas>
+<section class="screen-1 hero-words" style="position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px 50px; text-align: center; pointer-events: none;">
+<h1 class="hero-word" data-grid-quiet="" style="margin: 0; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 900; font-size: clamp(56px, 7.5vw, 96px); line-height: 1.08; letter-spacing: -0.03em; color: #ECEEE4; font-style: normal">StrokePad<span data-grid-anchor="" aria-hidden="true" style="display: inline-block; width: 0px; height: 0px"></span></h1>
+<p class="hero-line" data-grid-quiet="" style="margin: 36px 0 0; max-width: 560px; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 400; font-size: 20.4px; line-height: 1.4; letter-spacing: 0px; color: #d6fa4b">Draw on your iPad. The stroke lands on your Mac or PC.</p>
+<div class="scroll-cue"><button type="button" class="scroll-chip" data-grid-quiet="" aria-label="Scroll down to the next part"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v9M3 7.5 7 11.5l4-4" fill="none" stroke="#D6FA4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scroll</span></button></div>
 </section>
-<section class="band split slide" style="padding: min(clamp(59.5px, 8vw, 110.5px), 9svh) clamp(21.25px, 5vw, 76.5px) min(clamp(59.5px, 8vw, 110.5px), 2svh); display: grid; gap: 59.5px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 374px), 1fr)); position: relative; min-height: min(900px, 100svh); align-content: center;">
-  <div>
-    <h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; margin: 0; text-wrap: balance; font-size: clamp(28.9px, 3.4vw, 40.8px); margin-bottom: 38.25px;">Set up</h2>
-    <ol class="steps" style="margin: 0; padding: 0; list-style: none; max-width: 578px; counter-reset: step;">
-<li style="counter-increment: step; position: relative; padding: 0 0 25.5px 57.8px; min-height: 54.4px;"><span class="step-number" aria-hidden="true" style="position: absolute; left: 0; top: -2.55px; width: 43.1px; height: 43.1px; border-radius: 50%; color: #D6FA4B; font: 800 17.85px/34.85px ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-align: center">1</span>Install StrokePad on the iPad.</li>
-<li style="counter-increment: step; position: relative; padding: 0 0 25.5px 57.8px; min-height: 54.4px;"><span class="step-number" aria-hidden="true" style="position: absolute; left: 0; top: -2.55px; width: 43.1px; height: 43.1px; border-radius: 50%; color: #D6FA4B; font: 800 17.85px/34.85px ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-align: center">2</span>Install StrokePad Helper on your Mac or PC and open it. On a Mac, allow it under Accessibility when macOS asks. The helper needs that permission to pass pen input to your apps.</li>
-<li style="counter-increment: step; position: relative; padding: 0 0 25.5px 57.8px; min-height: 54.4px;"><span class="step-number" aria-hidden="true" style="position: absolute; left: 0; top: -2.55px; width: 43.1px; height: 43.1px; border-radius: 50%; color: #D6FA4B; font: 800 17.85px/34.85px ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; text-align: center">3</span>Connect the iPad with a USB cable. The two find each other in a few seconds. On the same Wi-Fi network they also connect without a cable.</li>
-    </ol>
-  </div>
-  <div>
-    <h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; margin: 0; text-wrap: balance; font-size: clamp(28.9px, 3.4vw, 40.8px); margin-bottom: 38.25px;">What you need</h2>
-    <ul class="needs" style="margin: 0; padding: 0; list-style: none; max-width: 578px;">
-<li style="padding: 0 0 15.3px 23.8px; position: relative;"><span class="need-dot" aria-hidden="true" style="position: absolute; left: 0; top: 0.62em; width: 8.5px; height: 8.5px; border-radius: 50%; background: #3A3D46"></span>An iPad with iPadOS 17 or later</li>
-<li style="padding: 0 0 15.3px 23.8px; position: relative;"><span class="need-dot" aria-hidden="true" style="position: absolute; left: 0; top: 0.62em; width: 8.5px; height: 8.5px; border-radius: 50%; background: #3A3D46"></span>An Apple Pencil. Every model works. Apple Pencil (USB-C) has no pressure sensing, so its strokes keep one width.</li>
-<li style="padding: 0 0 15.3px 23.8px; position: relative;"><span class="need-dot" aria-hidden="true" style="position: absolute; left: 0; top: 0.62em; width: 8.5px; height: 8.5px; border-radius: 50%; background: #3A3D46"></span>A Mac with macOS 14 or later, or a PC with Windows 10 or 11</li>
-<li style="padding: 0 0 15.3px 23.8px; position: relative;"><span class="need-dot" aria-hidden="true" style="position: absolute; left: 0; top: 0.62em; width: 8.5px; height: 8.5px; border-radius: 50%; background: #3A3D46"></span>A USB cable, or both devices on the same Wi-Fi network</li>
-    </ul>
-    
-    <p style="margin: 0 0 1em;"><a href="support/" style="color: inherit; text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em;">Setup help and answers to common problems are on the support page.</a></p>
-  </div>
+<section class="screen-2 inert" data-grid-off="" style="position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 50px 24px 75px; text-align: center; pointer-events: none; visibility: hidden;">
+<h2 class="get-title" data-grid-quiet="" style="position: relative; z-index: 1; margin: 0; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 900; font-size: clamp(40px, 5vw, 56px); line-height: 1.08; letter-spacing: -0.03em; color: #ECEEE4; pointer-events: none;">Get StrokePad<span data-grid-line="" aria-hidden="true" style="display: inline-block; width: 0px; height: 0px"></span></h2>
+<div class="get-cards" style="position: relative; z-index: 1; display: flex; justify-content: center; gap: 25px; margin-top: 50px; text-align: left; pointer-events: none;">
+<div class="get-card" data-grid-snap="" data-grid-frame="" style="position: relative; background: transparent; border-radius: 0px; pointer-events: auto;">
+<h3 class="get-name" data-grid-quiet="" style="margin: 0; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: -0.2px; color: #ECEEE4;">iPad</h3>
+<p class="get-need" data-grid-quiet="" style="margin: 0; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 400; letter-spacing: 0px; font-size: 15.3px; line-height: 1.45; color: #A3A796;">iPadOS 17 or later</p>
+<a class="get-button" href="https://apps.apple.com/app/id6844602459" style="display: block; color: #0C0D0F; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; letter-spacing: 0px; font-size: 17px; line-height: 1.2; padding: 14.45px 16px; border-radius: 999px; border: 2px solid #D6FA4B; text-decoration: none; text-align: center; white-space: nowrap; background-color: #d6fa4b">Download on the App Store</a>
+</div>
+<div class="get-card" data-grid-snap="" data-grid-frame="" style="position: relative; background: transparent; border-radius: 0px; pointer-events: auto;">
+<h3 class="get-name" data-grid-quiet="" style="margin: 0; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: -0.2px; color: #ECEEE4;">Mac</h3>
+<p class="get-need" data-grid-quiet="" style="margin: 0; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 400; letter-spacing: 0px; font-size: 15.3px; line-height: 1.45; color: #A3A796;">macOS 14 or later</p>
+<a class="get-button" href="https://github.com/donghyo06/strokepad/releases/latest/download/StrokePad-Helper.dmg" style="display: block; background: #D6FA4B; color: #0C0D0F; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; letter-spacing: 0px; font-size: 17px; line-height: 1.2; padding: 14.45px 16px; border-radius: 999px; border: 2px solid #D6FA4B; text-decoration: none; text-align: center; white-space: nowrap;">Download for Mac</a>
+</div>
+<div class="get-card" data-grid-snap="" data-grid-frame="" style="position: relative; background: transparent; border-radius: 0px; pointer-events: auto;">
+<h3 class="get-name" data-grid-quiet="" style="margin: 0; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: -0.2px; color: #ECEEE4;">Windows</h3>
+<p class="get-need" data-grid-quiet="" style="margin: 0; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 400; letter-spacing: 0px; font-size: 15.3px; line-height: 1.45; color: #A3A796;">Windows 10 or 11</p>
+<a class="get-button" href="https://github.com/donghyo06/strokepad/releases/latest/download/StrokePad-Helper-Setup.exe" style="display: block; background: #D6FA4B; color: #0C0D0F; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; letter-spacing: 0px; font-size: 17px; line-height: 1.2; padding: 14.45px 16px; border-radius: 999px; border: 2px solid #D6FA4B; text-decoration: none; text-align: center; white-space: nowrap;">Download for Windows</a>
+</div>
+</div>
 </section>
-</main>
-<footer class="bottom" style="padding: 51px clamp(21.25px, 5vw, 76.5px) 59.5px; color: #A3A796; font-size: 14.96px;">
-  <p style="margin: 0 0 1em; max-width: 782px;">Questions and problems: <a href="mailto:support@strokepad.com" style="color: inherit; text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em;">support@strokepad.com</a></p>
-  <p class="marks" style="margin: 0 0 1em; max-width: 782px; font-size: 13.6px; margin-top: 21.25px;">iPad, Apple Pencil, Mac, macOS, iPadOS and App Store are trademarks of Apple Inc. Windows is a trademark of the Microsoft group of companies. StrokePad is not affiliated with Apple or Microsoft.</p>
+</div>
+<div class="desk-hero" style="position: absolute; left: 0; right: 0; top: 0; height: 40%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 24px 12px; text-align: center; opacity: 0; visibility: hidden; pointer-events: none;">
+<h2 class="desk-title" style="margin: 0; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 900; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.06; letter-spacing: -0.03em; color: #ECEEE4; text-wrap: balance;">The pen tablet you already own.</h2>
+<p class="desk-sub" style="margin: 18px 0 0; max-width: 560px; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 400; font-size: 19px; line-height: 1.45; letter-spacing: 0px; color: #C4C7BA; text-wrap: balance;">From the first sketch to the final detail, give every idea the touch it deserves.</p>
+<a class="desk-cta" href="#how-it-works" style="margin-top: 30px; display: inline-block; color: #ECEEE4; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 700; letter-spacing: 0px; font-size: 17px; line-height: 1.2; padding: 14.45px 28px; border-radius: 999px; border: 2px solid #ECEEE4; text-decoration: none; white-space: nowrap;">See how it works</a>
+</div>
+</div>
+</div>
+<div class="d2">
+<div class="d2-layer" aria-hidden="true" style="position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; overflow: hidden;">
+<canvas id="dot-grid-2" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"></canvas>
+<canvas id="dot-field-2" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y;"></canvas>
+</div>
+<section class="hw-room" id="how-it-works" style="position: relative; height: 500vh; background: #000000;">
+<div class="hw-view">
+<div class="hw-inner">
+<h2 class="hw-title">How it works</h2>
+<div class="hw-split">
+<div class="hw-media"><div class="hw-stage-wrap">
+<video class="hw-vid" data-step="0" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="assets/videos/how-1.mp4" type='video/mp4; codecs="avc1.640032"'><source src="assets/videos/how-1.webm" type='video/webm; codecs="vp9"'></video><video class="hw-vid" data-step="1" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="assets/videos/how-2.mp4" type='video/mp4; codecs="avc1.640032"'><source src="assets/videos/how-2.webm" type='video/webm; codecs="vp9"'></video><video class="hw-vid" data-step="2" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="assets/videos/how-3.mp4" type='video/mp4; codecs="avc1.640032"'><source src="assets/videos/how-3.webm" type='video/webm; codecs="vp9"'></video><video class="hw-vid" data-step="3" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="assets/videos/how-4.mp4" type='video/mp4; codecs="avc1.640032"'><source src="assets/videos/how-4.webm" type='video/webm; codecs="vp9"'></video>
+</div></div>
+<div class="hw-copy">
+<div class="hw-slide" data-step="0">
+<h3><span class="hw-num">1</span><span>Install both apps</span></h3>
+<p>Get StrokePad on the iPad and the free StrokePad Helper on your Mac or PC, then open both. On a Mac, allow the helper under Accessibility when macOS asks.</p>
+</div>
+<div class="hw-slide" data-step="1" aria-hidden="true">
+<h3><span class="hw-num">2</span><span>Connect</span></h3>
+<p>Plug the iPad into the computer with a USB cable, or put both on the same Wi-Fi network. They find each other in a few seconds.</p>
+</div>
+<div class="hw-slide" data-step="2" aria-hidden="true">
+<h3><span class="hw-num">3</span><span>Draw</span></h3>
+<p>Draw on the iPad and the stroke lands in the app on your computer, with the pressure and tilt of your Apple Pencil.</p>
+</div>
+<div class="hw-slide" data-step="3" aria-hidden="true">
+<h3><span class="hw-num">4</span><span>Keys under your other hand</span></h3>
+<p>Undo, redo and brush size sit along the edge of the iPad. Shift, Control and the other modifier keys stay on your keyboard.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="ap-room" id="works-with" aria-labelledby="ap-title" style="position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; background: #000000; overflow: hidden;">
+<div class="ap-wall">
+<div class="ap-band ap-far" data-way="right" data-speed="0.7" data-at="0.42" aria-hidden="true"><div class="ap-track"><ul class="ap-set" aria-hidden="true"><li class="ap-name">Clip Studio Paint</li><li class="ap-name">Autodesk Maya</li><li class="ap-name">Adobe Substance 3D Painter</li><li class="ap-name">3DCoat</li><li class="ap-name">Adobe Photoshop</li><li class="ap-name">GIMP</li><li class="ap-name">Blender</li><li class="ap-name">Mari</li><li class="ap-name">ZBrush</li><li class="ap-name">Cinema 4D</li><li class="ap-name">Krita</li><li class="ap-name">Adobe Illustrator</li></ul><ul class="ap-set" aria-hidden="true"><li class="ap-name">Clip Studio Paint</li><li class="ap-name">Autodesk Maya</li><li class="ap-name">Adobe Substance 3D Painter</li><li class="ap-name">3DCoat</li><li class="ap-name">Adobe Photoshop</li><li class="ap-name">GIMP</li><li class="ap-name">Blender</li><li class="ap-name">Mari</li><li class="ap-name">ZBrush</li><li class="ap-name">Cinema 4D</li><li class="ap-name">Krita</li><li class="ap-name">Adobe Illustrator</li></ul></div></div>
+<div class="ap-band" data-way="left" data-speed="0.85" data-at="0.36" aria-hidden="true"><div class="ap-track"><ul class="ap-set" aria-hidden="true"><li class="ap-name">Adobe Photoshop</li><li class="ap-name">Adobe Substance 3D Painter</li><li class="ap-name">Blender</li><li class="ap-name">Clip Studio Paint</li><li class="ap-name">ZBrush</li><li class="ap-name">Autodesk Maya</li><li class="ap-name">Krita</li><li class="ap-name">3DCoat</li><li class="ap-name">Adobe Illustrator</li><li class="ap-name">GIMP</li><li class="ap-name">Cinema 4D</li><li class="ap-name">Mari</li></ul><ul class="ap-set" aria-hidden="true"><li class="ap-name">Adobe Photoshop</li><li class="ap-name">Adobe Substance 3D Painter</li><li class="ap-name">Blender</li><li class="ap-name">Clip Studio Paint</li><li class="ap-name">ZBrush</li><li class="ap-name">Autodesk Maya</li><li class="ap-name">Krita</li><li class="ap-name">3DCoat</li><li class="ap-name">Adobe Illustrator</li><li class="ap-name">GIMP</li><li class="ap-name">Cinema 4D</li><li class="ap-name">Mari</li></ul></div></div>
+<div class="ap-mid">
+<h2 class="ap-lead" id="ap-title">Works with</h2>
+<div class="ap-band ap-main" data-way="right" data-speed="1.0" data-at="0.3"><div class="ap-track"><ul class="ap-set" role="list"><li class="ap-name">Blender</li><li class="ap-name">Adobe Photoshop</li><li class="ap-name">ZBrush</li><li class="ap-name">Adobe Substance 3D Painter</li><li class="ap-name">Krita</li><li class="ap-name">Clip Studio Paint</li><li class="ap-name">Adobe Illustrator</li><li class="ap-name">Autodesk Maya</li><li class="ap-name">Cinema 4D</li><li class="ap-name">3DCoat</li><li class="ap-name">Mari</li><li class="ap-name">GIMP</li></ul><ul class="ap-set" aria-hidden="true"><li class="ap-name">Blender</li><li class="ap-name">Adobe Photoshop</li><li class="ap-name">ZBrush</li><li class="ap-name">Adobe Substance 3D Painter</li><li class="ap-name">Krita</li><li class="ap-name">Clip Studio Paint</li><li class="ap-name">Adobe Illustrator</li><li class="ap-name">Autodesk Maya</li><li class="ap-name">Cinema 4D</li><li class="ap-name">3DCoat</li><li class="ap-name">Mari</li><li class="ap-name">GIMP</li></ul></div></div>
+</div>
+<div class="ap-band" data-way="left" data-speed="0.9" data-at="0.36" aria-hidden="true"><div class="ap-track"><ul class="ap-set" aria-hidden="true"><li class="ap-name">Adobe Substance 3D Painter</li><li class="ap-name">Clip Studio Paint</li><li class="ap-name">Adobe Photoshop</li><li class="ap-name">Autodesk Maya</li><li class="ap-name">Blender</li><li class="ap-name">3DCoat</li><li class="ap-name">ZBrush</li><li class="ap-name">GIMP</li><li class="ap-name">Krita</li><li class="ap-name">Mari</li><li class="ap-name">Adobe Illustrator</li><li class="ap-name">Cinema 4D</li></ul><ul class="ap-set" aria-hidden="true"><li class="ap-name">Adobe Substance 3D Painter</li><li class="ap-name">Clip Studio Paint</li><li class="ap-name">Adobe Photoshop</li><li class="ap-name">Autodesk Maya</li><li class="ap-name">Blender</li><li class="ap-name">3DCoat</li><li class="ap-name">ZBrush</li><li class="ap-name">GIMP</li><li class="ap-name">Krita</li><li class="ap-name">Mari</li><li class="ap-name">Adobe Illustrator</li><li class="ap-name">Cinema 4D</li></ul></div></div>
+<div class="ap-band ap-far" data-way="right" data-speed="0.75" data-at="0.42" aria-hidden="true"><div class="ap-track"><ul class="ap-set" aria-hidden="true"><li class="ap-name">Autodesk Maya</li><li class="ap-name">3DCoat</li><li class="ap-name">Clip Studio Paint</li><li class="ap-name">GIMP</li><li class="ap-name">Adobe Substance 3D Painter</li><li class="ap-name">Mari</li><li class="ap-name">Adobe Photoshop</li><li class="ap-name">Cinema 4D</li><li class="ap-name">Blender</li><li class="ap-name">Adobe Illustrator</li><li class="ap-name">ZBrush</li><li class="ap-name">Krita</li></ul><ul class="ap-set" aria-hidden="true"><li class="ap-name">Autodesk Maya</li><li class="ap-name">3DCoat</li><li class="ap-name">Clip Studio Paint</li><li class="ap-name">GIMP</li><li class="ap-name">Adobe Substance 3D Painter</li><li class="ap-name">Mari</li><li class="ap-name">Adobe Photoshop</li><li class="ap-name">Cinema 4D</li><li class="ap-name">Blender</li><li class="ap-name">Adobe Illustrator</li><li class="ap-name">ZBrush</li><li class="ap-name">Krita</li></ul></div></div>
+</div>
+</section>
+<footer class="ft-room" id="site-footer" style="position: relative; z-index: 1; padding-top: clamp(72px, 12vh, 140px); overflow: hidden;">
+<div class="ft-cols">
+<nav class="ft-col" aria-label="Download"><h3>Download</h3><ul><li><a href="https://apps.apple.com/app/id6844602459">StrokePad for iPad</a></li><li><a href="https://github.com/donghyo06/strokepad/releases/latest/download/StrokePad-Helper.dmg">Helper for Mac</a></li><li><a href="https://github.com/donghyo06/strokepad/releases/latest/download/StrokePad-Helper-Setup.exe">Helper for Windows</a></li></ul></nav><nav class="ft-col" aria-label="Learn"><h3>Learn</h3><ul><li><a href="#how-it-works" data-go="how">How it works</a></li><li><a href="#works-with" data-go="apps">Works with</a></li></ul></nav><nav class="ft-col" aria-label="Support"><h3>Support</h3><ul><li><a href="support/">Setup and help</a></li><li><a href="mailto:support@strokepad.com">Contact us</a></li><li><a href="privacy/">Privacy</a></li></ul></nav>
+</div>
+<div class="ft-legal">
+<p class="ft-copy">&copy; 2026 StrokePad<span aria-hidden="true">&middot;</span><a href="privacy/">Privacy</a><span aria-hidden="true">&middot;</span><a href="support/">Support</a><span aria-hidden="true">&middot;</span><a href="mailto:support@strokepad.com">support@strokepad.com</a></p>
+<p class="ft-marks">iPad, Apple Pencil, Mac, macOS, iPadOS and App Store are trademarks of Apple Inc. Windows is a trademark of the Microsoft group of companies. Adobe, Photoshop, Illustrator and Substance are either registered trademarks or trademarks of Adobe in the United States and/or other countries. Blender is a registered trademark of the Blender Foundation. Other names are trademarks of their owners. StrokePad is not affiliated with or endorsed by them.</p>
+</div>
+<div class="ft-mark" aria-hidden="true"><span class="ft-word">StrokePad</span></div>
 </footer>
 </div>
-<script src="assets/stroke.js" defer></script>
+</div>
 <script>
-// The home page as a presentation. Each part of the page marked "slide" fills the screen.
-// (the last one together with the foot of the page).
-// Scrolling moves one slide at a time and rests there, and what is on a slide comes in
-// one item after another, in reading order, as the slide lands.
-//
-// site/build.py writes this script into the end of every page that has a slide, so it
-// runs before the page is first shown. The design canvas runs the same lines from the
-// page's own script, to preview the effect there. Keep the two the same.
-//
-// Without this script the page still reads from top to bottom: nothing is hidden and
-// scrolling is free. Scrolling also stays free while any slide is taller than the window
-// (a phone, a short window), where resting on a slide would hide part of it. Visitors who
-// ask for reduced motion get every item at once. On the canvas, a page shown at full
-// height (all or nearly all of it in view) is left alone.
-(function () {
+class DCLogic { constructor(props) { this.props = props || {}; } }
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+componentDidMount() {
+var startDotField = function (canvas, grid, settings) {
   "use strict";
 
-  var STEP = 130;       // ms between one item and the next
-  var ARRIVE = 900;     // ms an item takes to come in; after that it is left as it was
-  var PAUSE = 110;      // ms without scrolling that counts as the slide having landed
-  var PATIENCE = 600;   // ms an item in view waits at most, however long the scrolling goes on
-  var SPAN = 800;       // ms within which every item of one slide has started
-  var LAND = 320;       // ms into a move to the next slide at which its contents start to come in
-  var TURN = 800;       // ms a move to the next slide is given before the wheel can start another
-  var QUIET = 160;      // ms without wheel movement that ends one wheel gesture
-  var NUDGE = 3;        // px of wheel movement that counts as meaning it
+  var GAP = 25;
+  var DOT = 1;
+  var REST = "#404040";
+  var LIT = "#ECEEE4";
+  var RING = "#9A9A9A";
+  var INK_FADE = 1.5;
+  var TIP_FADE = 0.35;
+  var LINE_FADE = 0.55;
+  var RATE = 120;
+  var OPEN = 1.4;
+  var DRIFT = [[0.13, 0.17, 0.0, 1.7], [0.09, 0.11, 2.4, 4.1], [0.16, 0.07, 4.4, 0.6]];
+  var QUIET = 0.3;
+  var EDGE = 30;
 
-  var page = document.documentElement;
-  var slides = document.querySelectorAll(".slide");
-  if (!slides.length) return;
-  if (!page.classList.contains("paged") && window.innerHeight * 1.25 >= page.scrollHeight) return;
-  page.classList.add("paged");
-
-  var each = function (list, action) { Array.prototype.forEach.call(list, action); };
+  var ctx = canvas.getContext("2d"), paper = grid && grid.getContext("2d");
+  if (!ctx || !paper) return function () {};
   var calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-  // Resting on one slide at a time. The page gets the class "snaps" while every slide fits
-  // the window. The styles of the page and the wheel handling below both go by it.
-  // The last slide shares its screen with the foot of the page, whose height the styles
-  // get as --foot.
-  var foot = document.querySelector(".bottom");
-  var end = function () { return page.scrollHeight - window.innerHeight; };
-  var fit = function () {
-    var below = foot ? foot.offsetHeight : 0;
-    page.style.setProperty("--foot", below + "px");
-    var fits = end() > 4;
-    each(slides, function (slide, index) {
-      var room = window.innerHeight - (index === slides.length - 1 ? below : 0);
-      if (slide.offsetHeight > room + 2) fits = false;
-    });
-    page.classList.toggle("snaps", fits);
-  };
-  var refit = 0;
-  fit();
-  window.addEventListener("load", fit);
-  window.addEventListener("resize", function () { clearTimeout(refit); refit = setTimeout(fit, 150); });
+  var root = canvas.parentNode;
+  var dpr = 0, W = 0, H = 0, cols = 0, rows = 0, ox = 0, oy = 0, count = 0, shape = "";
+  var ink, tip, light, pushX, pushY, active, dim, ring;
+  var mark = null, zones = [], frames = [], snaps = [], heroDue = true, cx = 0, cy = 0;
+  var edge = null, edgeKey = "", rank = null;
+  var sprite = {}, spriteColor = "";
+  var pens = [], waves = [], lines = [];
+  var hand = { x: 0, y: 0, over: false, seen: 0, down: false, id: -1, line: null, p: 0.5, t: 0 };
+  var clock = 0, opened = -1, nextPen = 0.5, raf = 0, last = 0, sized = false, visible = true, alive = true;
 
-  // The places scrolling rests at: the top of each slide, then the end of the page.
-  var stops = function () {
-    var list = [];
-    each(slides, function (slide) {
-      list.push(Math.max(0, Math.round(slide.getBoundingClientRect().top + window.scrollY)));
-    });
-    list.push(end());
-    return list;
+  var between = function (a, b) { return a + Math.random() * (b - a); };
+  var smooth = function (a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  var turnTo = function (from, to) {
+    var d = to - from;
+    while (d > Math.PI) d -= 2 * Math.PI;
+    while (d < -Math.PI) d += 2 * Math.PI;
+    return d;
   };
-  var turned = -TURN;
-  var turn = function (direction) {
-    var here = window.scrollY, list = stops(), target = -1, i;
-    if (direction > 0) {
-      for (i = 0; i < list.length && target < 0; i++) if (list[i] > here + 2) target = list[i];
+
+  function options() {
+    var o = (settings && settings()) || {};
+    return {
+      lively: o.activity !== "Calm",
+      accent: /^#[0-9a-f]{6}$/i.test(o.accent || "") ? o.accent : "#D6FA4B",
+      line: o.inkLine !== false,
+      pens: o.pens !== false
+    };
+  }
+
+  function disc(color) {
+    var c = document.createElement("canvas");
+    c.width = c.height = 24;
+    var g = c.getContext("2d");
+    g.fillStyle = color;
+    g.beginPath();
+    g.arc(12, 12, 11, 0, Math.PI * 2);
+    g.fill();
+    return c;
+  }
+  function halo(color) {
+    var c = document.createElement("canvas");
+    c.width = c.height = 96;
+    var g = c.getContext("2d");
+    var rgb = [1, 3, 5].map(function (at) { return parseInt(color.substr(at, 2), 16); }).join(",");
+    var fill = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+    fill.addColorStop(0, "rgba(" + rgb + ",0.9)");
+    fill.addColorStop(0.3, "rgba(" + rgb + ",0.28)");
+    fill.addColorStop(1, "rgba(" + rgb + ",0)");
+    g.fillStyle = fill;
+    g.fillRect(0, 0, 96, 96);
+    return c;
+  }
+  function paints(accent) {
+    if (accent === spriteColor) return;
+    spriteColor = accent;
+    sprite.rest = sprite.rest || disc(REST);
+    sprite.ring = sprite.ring || disc(RING);
+    sprite.lit = sprite.lit || disc(LIT);
+    sprite.black = sprite.black || disc("#000000");
+    sprite.accent = disc(accent);
+    sprite.halo = halo(accent);
+    sprite.shine = sprite.shine || halo(LIT);
+  }
+
+  function spot(el, shifted) {
+    if (!el || el === root || !root.contains(el)) return null;
+    var box = el.getBoundingClientRect(), base = canvas.getBoundingClientRect();
+    var x = box.left - base.left, y = box.top - base.top;
+    for (var node = el; node && node !== root; node = node.parentElement) {
+      var css = getComputedStyle(node), m, v;
+      if (css.translate && css.translate !== "none") {
+        v = css.translate.split(" ");
+        x -= parseFloat(v[0]) || 0;
+        y -= parseFloat(v[1]) || 0;
+      }
+      if (css.transform && (m = /^matrix\(([^)]*)\)/.exec(css.transform))) {
+        v = m[1].split(",");
+        x -= parseFloat(v[4]) || 0;
+        y -= parseFloat(v[5]) || 0;
+      }
+      if (shifted && node.gridShift) {
+        x += node.gridShift.x;
+        y += node.gridShift.y;
+      }
+    }
+    return { x: x, y: y, w: box.width, h: box.height };
+  }
+  function measure(w, h) {
+    var anchor = root.querySelector("[data-grid-anchor]"), at = anchor && spot(anchor, true), head = anchor && spot(anchor.parentElement, true);
+    mark = at && head ? { x: head.x + head.w / 2, y: at.y, left: head.x, right: head.x + head.w, h: head.h } : null;
+    if (mark) {
+      ox = ((mark.x % GAP) + GAP) % GAP;
+      oy = ((mark.y % GAP) + GAP) % GAP;
     } else {
-      for (i = list.length - 1; i >= 0 && target < 0; i--) if (list[i] < here - 2) target = list[i];
+      ox = (w - (Math.max(1, Math.floor(w / GAP)) - 1) * GAP) / 2;
+      oy = (h - (Math.max(1, Math.floor(h / GAP)) - 1) * GAP) / 2;
     }
-    if (target < 0) return;
-    turned = performance.now();
-    window.scrollTo({ top: target, behavior: calm ? "auto" : "smooth" });
+    var half = function (v) { return v - GAP * Math.round(v / GAP); };
+    snaps = [];
+    Array.prototype.forEach.call(root.querySelectorAll("[data-grid-snap]"), function (el) {
+      el.gridShift = null;
+      var box = spot(el, true);
+      if (!box) return;
+      el.gridShift = { x: half(ox + GAP / 2 - box.x), y: half(oy + GAP / 2 - box.y) };
+      el.gridShift.css = "translate(" + el.gridShift.x.toFixed(2) + "px, " + el.gridShift.y.toFixed(2) + "px)";
+      snaps.push(el);
+    });
+    shift();
+    var before = frames;
+    frames = [];
+    var on = function (el) { return !(el.closest && el.closest("[data-grid-off]")); };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-grid-frame]"), function (el) {
+      if (!on(el)) return;
+      var box = spot(el, true), old = before.filter(function (f) { return f.el === el; })[0];
+      if (box && box.w && box.h) frames.push({ el: el, l: box.x, t: box.y, r: box.x + box.w, b: box.y + box.h, h: old ? old.h : 0, ring: el.getAttribute("data-grid-frame") === "ring" });
+    });
+    zones = [];
+    Array.prototype.forEach.call(root.querySelectorAll("[data-grid-quiet]"), function (el) {
+      if (!on(el)) return;
+      var box = spot(el, true);
+      if (box && box.w && box.h) zones.push({ l: box.x - 4, t: box.y - 4, r: box.x + box.w + 4, b: box.y + box.h + 4 });
+    });
+  }
+  function shift() {
+    for (var k = 0; k < snaps.length; k++) {
+      var el = snaps[k];
+      if (el.gridShift && el.style.transform !== el.gridShift.css) el.style.transform = el.gridShift.css;
+    }
+  }
+
+  function dimAt(x, y) {
+    var q = 1;
+    for (var k = 0; k < zones.length; k++) {
+      var z = zones[k], dx = Math.max(z.l - x, 0, x - z.r), dy = Math.max(z.t - y, 0, y - z.b);
+      var v = QUIET + (1 - QUIET) * smooth(0, EDGE, Math.sqrt(dx * dx + dy * dy));
+      if (v < q) q = v;
+    }
+    return q;
+  }
+
+  function edgeAt(y) {
+    if (!edge) return 1;
+    var t = (y - edge.top) / edge.depth;
+    return t <= 0 ? 0 : t >= 1 ? 1 : Math.pow(t, 1.35);
+  }
+  function edgeDot(i, y) {
+    if (!edge) return 1;
+    return Math.min(1, Math.max(0, (edgeAt(y) - rank[i]) / 0.1));
+  }
+
+  function paintPaper() {
+    ring.fill(0);
+    frames.forEach(function (f) {
+      if (!f.ring) return;
+      var c0 = Math.max(0, Math.ceil((f.l - 20 - ox) / GAP)), c1 = Math.min(cols - 1, Math.floor((f.r + 20 - ox) / GAP));
+      var r0 = Math.max(0, Math.ceil((f.t - 20 - oy) / GAP)), r1 = Math.min(rows - 1, Math.floor((f.b + 20 - oy) / GAP));
+      for (var r = r0; r <= r1; r++) {
+        for (var c = c0; c <= c1; c++) {
+          var d = outside(f, ox + c * GAP, oy + r * GAP);
+          if (d > 0 && d < 19) ring[r * cols + c] = 1;
+        }
+      }
+    });
+    paper.setTransform(1, 0, 0, 1, 0, 0);
+    paper.clearRect(0, 0, grid.width, grid.height);
+    paper.fillStyle = REST;
+    paper.beginPath();
+    var i, row, col, x, y;
+    for (row = 0; row < rows; row++) {
+      for (col = 0; col < cols; col++) {
+        x = ox + col * GAP;
+        y = oy + row * GAP;
+        i = row * cols + col;
+        dim[i] = dimAt(x, y) * edgeDot(i, y);
+        if (dim[i] < 1 || ring[i]) continue;
+        paper.moveTo((x + DOT) * dpr, y * dpr);
+        paper.arc(x * dpr, y * dpr, DOT * dpr, 0, Math.PI * 2);
+      }
+    }
+    paper.fill();
+    for (i = 0; i < count; i++) {
+      if ((dim[i] >= 1 || dim[i] <= 0) && !ring[i]) continue;
+      paper.fillStyle = ring[i] ? RING : REST;
+      paper.globalAlpha = dim[i];
+      paper.beginPath();
+      paper.arc((ox + (i % cols) * GAP) * dpr, (oy + Math.floor(i / cols) * GAP) * dpr, DOT * dpr, 0, Math.PI * 2);
+      paper.fill();
+    }
+    paper.globalAlpha = 1;
+    paper.fillStyle = REST;
+  }
+
+  function layout() {
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    var d = Math.min(2, window.devicePixelRatio || 1);
+    if (!w || !h) return false;
+    measure(w, h);
+    var base = [w, h, d, mark ? [mark.x, mark.y, mark.left, mark.right].join(" ") : ""].join("|");
+    var now = base + "|" + zones.concat(frames).map(function (z) { return [z.l, z.t, z.r, z.b].join(" "); }).join(",");
+    if (now === shape) return true;
+    var same = count && shape.split("|").slice(0, 4).join("|") === base;
+    shape = now;
+    if (same) { paintPaper(); return true; }
+    W = w; H = h; dpr = d;
+    canvas.width = grid.width = Math.round(W * dpr);
+    canvas.height = grid.height = Math.round(H * dpr);
+    cols = Math.max(1, Math.floor((W - ox) / GAP) + 1);
+    rows = Math.max(1, Math.floor((H - oy) / GAP) + 1);
+    cx = mark ? mark.x : W / 2;
+    cy = mark ? mark.y : H / 2;
+    count = cols * rows;
+    dim = new Float32Array(count);
+    ink = new Float32Array(count);
+    tip = new Float32Array(count);
+    light = new Float32Array(count);
+    pushX = new Float32Array(count);
+    pushY = new Float32Array(count);
+    active = new Int32Array(count);
+    ring = new Uint8Array(count);
+    rank = new Float32Array(count);
+    for (var k = 0; k < count; k++) {
+      var hsh = Math.sin((k % cols) * 12.9898 + Math.floor(k / cols) * 78.233) * 43758.5453;
+      rank[k] = 0.9 * (hsh - Math.floor(hsh));
+    }
+    paintPaper();
+    if (pens.some(function (pen) { return pen.hero; })) heroDue = true;
+    pens.length = 0;
+    waves.length = 0;
+    lines.length = 0;
+    hand.line = null;
+    if (opened < 0) {
+      opened = clock;
+      if (!calm) {
+        wave(cx, cy, Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 60, 0.6, OPEN);
+        grid.style.opacity = "0";
+      }
+    }
+    return true;
+  }
+
+  function near(x, y, reach, visit) {
+    var c0 = Math.max(0, Math.ceil((x - reach - ox) / GAP)), c1 = Math.min(cols - 1, Math.floor((x + reach - ox) / GAP));
+    var r0 = Math.max(0, Math.ceil((y - reach - oy) / GAP)), r1 = Math.min(rows - 1, Math.floor((y + reach - oy) / GAP));
+    for (var row = r0; row <= r1; row++) {
+      var dy = oy + row * GAP - y;
+      for (var col = c0; col <= c1; col++) {
+        var dx = ox + col * GAP - x, dd = dx * dx + dy * dy;
+        if (dd < reach * reach) visit(row * cols + col, Math.sqrt(dd), dx, dy);
+      }
+    }
+  }
+
+  function stamp(x, y, p, full) {
+    var reach = 14 + 18 * p;
+    near(x, y, reach, function (i, d) {
+      var k = 1 - d / reach;
+      k = k * k * (3 - 2 * k) * (full ? 1 : dim[i]);
+      var v = k * (0.3 + 0.8 * p);
+      if (v > ink[i]) ink[i] = v;
+      v = k * (0.35 + 0.65 * p);
+      if (v > tip[i]) tip[i] = v;
+    });
+  }
+  function stroke(ax, ay, bx, by, pa, pb, full) {
+    var n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 6));
+    for (var s = 1; s <= n; s++) {
+      var t = s / n;
+      stamp(ax + (bx - ax) * t, ay + (by - ay) * t, pa + (pb - pa) * t, full);
+    }
+  }
+
+  function hover(x, y, reach, bright, bulge) {
+    near(x, y, reach, function (i, d, dx, dy) {
+      var k = 1 - d / reach;
+      k *= k;
+      light[i] += bright * k * dim[i];
+      pushX[i] += dx * bulge * k;
+      pushY[i] += dy * bulge * k;
+    });
+  }
+
+  function outside(f, x, y) {
+    var dx = Math.max(f.l - x, 0, x - f.r), dy = Math.max(f.t - y, 0, y - f.b);
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  function outline(f, k) {
+    var c0 = Math.max(0, Math.ceil((f.l - 45 - ox) / GAP)), c1 = Math.min(cols - 1, Math.floor((f.r + 45 - ox) / GAP));
+    var r0 = Math.max(0, Math.ceil((f.t - 45 - oy) / GAP)), r1 = Math.min(rows - 1, Math.floor((f.b + 45 - oy) / GAP));
+    for (var row = r0; row <= r1; row++) {
+      var y = oy + row * GAP, dy = Math.max(f.t - y, 0, y - f.b);
+      for (var col = c0; col <= c1; col++) {
+        var x = ox + col * GAP, dx = Math.max(f.l - x, 0, x - f.r);
+        if (!dx && !dy) continue;
+        var d = Math.sqrt(dx * dx + dy * dy), i = row * cols + col;
+        light[i] += k * (d < 19 ? 0.75 : d < 42 ? 0.16 : 0) * dim[i];
+      }
+    }
+  }
+
+  function wave(x, y, size, strength, life) {
+    waves.push({ x: x, y: y, size: size, strength: strength, life: life, age: 0 });
+  }
+  function ripple(w) {
+    var u = w.age / w.life;
+    var r = w.size * (1 - Math.pow(1 - u, 3)), amp = w.strength * Math.pow(1 - u, 1.5), width = 18 + 16 * u;
+    near(w.x, w.y, r + width * 2.5, function (i, d, dx, dy) {
+      var q = (d - r) / width, k = amp * Math.exp(-q * q);
+      light[i] += k * dim[i];
+      if (d > 0.01) {
+        pushX[i] += dx / d * k * 3.5;
+        pushY[i] += dy / d * k * 3.5;
+      }
+    });
+  }
+
+  function plan() {
+    var view = canvas.getBoundingClientRect(), vt = Math.max(0, -view.top), vb = Math.min(H, (window.innerHeight || H) - view.top);
+    var m = Math.min(W, H, vb - vt > 0 ? vb - vt : H), pad = Math.max(36, m * 0.12), x, y, tries = 0;
+    var y0 = pad, y1 = H - pad, tx = cx, ty = cy;
+    if (vb - vt > 4 * pad && vb - vt < H - 1) {
+      y0 = Math.max(y0, vt + pad);
+      y1 = Math.min(y1, vb - pad);
+      if (ty < vt || ty > vb) { tx = W / 2; ty = (vt + vb) / 2; }
+    }
+    var blocked = zones.concat(frames), best = null, room = -1;
+    var crowded = function (pen) { return Math.hypot(pen.x - x, pen.y - y) < m * 0.3; };
+    var covered = function (z) { return x > z.l - 70 && x < z.r + 70 && y > z.t - 70 && y < z.b + 70; };
+    var clear = function () {
+      return blocked.reduce(function (most, z) {
+        return Math.min(most, Math.hypot(Math.max(z.l - x, 0, x - z.r), Math.max(z.t - y, 0, y - z.b)));
+      }, 1e9);
+    };
+    for (;;) {
+      x = between(pad, W - pad);
+      y = between(y0, y1);
+      tries++;
+      if (!pens.some(crowded) && !blocked.some(covered)) break;
+      var r = clear() - (pens.some(crowded) ? 40 : 0);
+      if (r > room) { room = r; best = { x: x, y: y }; }
+      if (tries >= 24) { x = best.x; y = best.y; break; }
+    }
+    var around = blocked.length ? (Math.random() < 0.5 ? -1 : 1) * Math.PI / 2 : 0;
+    var heading = Math.atan2(ty - y, tx - x) + around + between(-1.1, 1.1), start = heading;
+    var speed = Math.min(780, Math.max(300, m * 0.8)), weight = between(0.55, 1);
+    var f1 = between(2, 4.5), f2 = between(6, 10), g1 = between(0, 6.3), g2 = between(0, 6.3);
+    var a1 = between(1.4, 3.4) * (Math.random() < 0.5 ? -1 : 1), a2 = between(0.4, 1.4);
+    var kind = Math.random(), duration, pace, bend, press;
+    var taper = function (u) { return smooth(0, 0.12, u) * (1 - smooth(0.7, 1, u)); };
+    if (kind < 0.5) {
+      duration = between(0.9, 2);
+      pace = function (u) { return speed * (0.2 + 0.8 * Math.pow(Math.sin(Math.PI * u), 0.7)); };
+      bend = function (u, t) { return a1 * Math.sin(f1 * t + g1) + a2 * Math.sin(f2 * t + g2); };
+      press = function (u, t) { return weight * taper(u) * (0.82 + 0.18 * Math.sin(9 * t + g1)); };
+    } else if (kind < 0.75) {
+      var way = Math.random() < 0.5 ? -1 : 1;
+      duration = between(1.2, 2);
+      pace = function (u) { return speed * 0.75 * (0.3 + 0.7 * Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.1)), 0.6)); };
+      bend = function (u, t) { return way * (2.6 + 4.2 * u) + 0.6 * Math.sin(f2 * t + g2); };
+      press = function (u, t) { return weight * taper(u) * (0.82 + 0.18 * Math.sin(7 * t + g2)); };
+    } else {
+      var passes = Math.round(between(4, 7)), leg = between(0.2, 0.3), swing = 0.07, side = Math.random() < 0.5 ? -1 : 1;
+      duration = passes * (leg + swing);
+      pace = function (u, t) {
+        var q = t % (leg + swing);
+        return speed * (q < leg ? 0.35 + 0.65 * Math.sin(Math.PI * q / leg) : 0.3);
+      };
+      bend = function (u, t) {
+        var q = t % (leg + swing), n = Math.floor(t / (leg + swing));
+        return q < leg ? 0 : side * (n % 2 ? -1 : 1) * 2.85 / swing;
+      };
+      press = function (u, t) {
+        var q = t % (leg + swing);
+        return weight * smooth(0, 0.08, u) * (1 - smooth(0.85, 1, u)) * (q < leg ? 0.55 + 0.45 * Math.sin(Math.PI * q / leg) : 0.5);
+      };
+    }
+    var pts = [{ x: x, y: y, p: 0 }], steps = Math.round(duration * RATE), dt = 1 / RATE;
+    for (var s = 1; s <= steps; s++) {
+      var t = s * dt, u = t / duration, k = bend(u, t);
+      var edge = Math.min(x, W - x, y, H - y) - pad * 0.5;
+      if (edge < pad) k += turnTo(heading, Math.atan2(H / 2 - y, W / 2 - x)) * 5 * (1 - Math.max(0, edge) / pad);
+      heading += k * dt;
+      var v = pace(u, t);
+      x += Math.cos(heading) * v * dt;
+      y += Math.sin(heading) * v * dt;
+      pts.push({ x: x, y: y, p: Math.max(0, press(u, t)) });
+    }
+    return pen(pts, start + between(-0.6, 0.6), false);
+  }
+  function pen(pts, from, hero) {
+    return {
+      pts: pts, at: 0, phase: 0, age: 0, h: 1, show: 0, p: 0, line: null, hero: hero,
+      fromX: pts[0].x - Math.cos(from) * 38, fromY: pts[0].y - Math.sin(from) * 38,
+      x: pts[0].x, y: pts[0].y, vx: 0, vy: 0
+    };
+  }
+
+  function flourish(m, hero) {
+    var mark = m;
+    var span = mark.right - mark.left, left = mark.left + span * 0.04, right = mark.right - span * 0.02;
+    var below = mark.y + mark.h * 0.35, pts = [], steps = Math.round(0.75 * RATE);
+    for (var s = 0; s <= steps; s++) {
+      var u = s / steps, e = u - Math.sin(2 * Math.PI * u) / (2 * Math.PI);
+      pts.push({
+        x: left + (right - left) * e,
+        y: below - mark.h * 0.07 * Math.sin(Math.PI * u) - mark.h * 0.16 * smooth(0.8, 1, u),
+        p: 0.95 * smooth(0, 0.14, u) * (1 - 0.7 * smooth(0.5, 1, u))
+      });
+    }
+    return pen(pts, -0.5, hero);
+  }
+
+  function movePen(pen, dt) {
+    var first = pen.pts[0], u;
+    pen.age += dt;
+    if (pen.phase === 0) {
+      u = Math.min(1, pen.age / 0.55);
+      var e = 1 - (1 - u) * (1 - u);
+      pen.x = pen.fromX + (first.x - pen.fromX) * e;
+      pen.y = pen.fromY + (first.y - pen.fromY) * e;
+      pen.h = 1 - u * u;
+      pen.show = smooth(0, 0.6, u);
+      hover(pen.x, pen.y, 50 + 60 * pen.h, 0.3 * (1 - 0.6 * pen.h) * pen.show, 0.16 * (1 - pen.h) * pen.show);
+      if (u >= 1) {
+        pen.phase = 1;
+        pen.age = 0;
+        pen.line = { pts: [{ x: first.x, y: first.y, p: 0, t: clock }], hero: pen.hero };
+        lines.push(pen.line);
+        wave(first.x, first.y, between(110, 170), 0.45, 1.1);
+      }
+    } else if (pen.phase === 1) {
+      var end = pen.pts.length - 1, to = Math.min(end, pen.at + dt * RATE);
+      for (var j = Math.floor(pen.at); j < Math.floor(to); j++) {
+        var a = pen.pts[j], b = pen.pts[j + 1];
+        stroke(a.x, a.y, b.x, b.y, a.p, b.p, pen.hero);
+        pen.line.pts.push({ x: b.x, y: b.y, p: b.p, t: clock });
+      }
+      pen.at = to;
+      var here = pen.pts[Math.floor(to)];
+      pen.x = here.x;
+      pen.y = here.y;
+      pen.p = here.p;
+      hover(pen.x, pen.y, 56, 0.1, 0.14);
+      if (to >= end) {
+        var before = pen.pts[Math.max(0, end - 6)], len = Math.hypot(here.x - before.x, here.y - before.y) || 1;
+        pen.vx = (here.x - before.x) / len;
+        pen.vy = (here.y - before.y) / len;
+        pen.fromX = here.x;
+        pen.fromY = here.y;
+        pen.phase = 2;
+        pen.age = 0;
+      }
+    } else {
+      u = Math.min(1, pen.age / 0.5);
+      var go = 1 - (1 - u) * (1 - u);
+      pen.x = pen.fromX + pen.vx * 34 * go;
+      pen.y = pen.fromY + pen.vy * 34 * go;
+      pen.h = Math.sqrt(u);
+      pen.show = 1 - smooth(0.2, 1, u);
+      hover(pen.x, pen.y, 50 + 60 * pen.h, 0.3 * (1 - 0.6 * pen.h) * pen.show, 0.16 * (1 - pen.h) * pen.show);
+      if (u >= 1) pen.phase = 3;
+    }
+  }
+
+  function step(dt, o) {
+    var i, inkLeft = Math.exp(-dt / INK_FADE), tipLeft = Math.exp(-dt / TIP_FADE);
+    for (i = 0; i < count; i++) {
+      ink[i] *= inkLeft;
+      tip[i] *= tipLeft;
+    }
+    light.fill(0);
+    pushX.fill(0);
+    pushY.fill(0);
+
+    if (!calm) {
+      var spread = Math.hypot(W, H) * 0.2;
+      for (i = 0; i < DRIFT.length; i++) {
+        var d = DRIFT[i];
+        hover(W * (0.5 + 0.42 * Math.sin(clock * d[0] + d[2])), H * (0.5 + 0.4 * Math.sin(clock * d[1] + d[3])), spread, 0.24, 0);
+      }
+    }
+
+    var focus = document.activeElement, keyed = false, framed = 0;
+    try { keyed = !!(focus && focus.matches(":focus-visible")); } catch (ignored) {}
+    frames.forEach(function (f) {
+      if (!f.ring) return;
+      var on = (hand.over && !hand.down && hand.x >= f.l && hand.x <= f.r && hand.y >= f.t && hand.y <= f.b) ||
+        (keyed && f.el.contains(focus));
+      f.h += ((on ? 1 : 0) - f.h) * Math.min(1, dt * (on ? 12 : 6));
+      if (f.h > 0.01) outline(f, f.h);
+      framed = Math.max(framed, f.h);
+    });
+
+    hand.seen += ((hand.over ? 1 : 0) - hand.seen) * Math.min(1, dt * 7);
+    var seen = hand.seen * (1 - 0.85 * framed);
+    if (seen > 0.01) hover(hand.x, hand.y, 130, 0.55 * seen, (hand.down ? 0.1 : 0.22) * seen);
+
+    if (!o.pens) heroDue = false;
+    if (!calm && heroDue && mark && clock - opened > OPEN * 0.55) {
+      heroDue = false;
+      pens.push(flourish(mark, true));
+      nextPen = Math.max(nextPen, 2.6);
+    }
+    if (!calm && o.pens && !(heroDue && mark)) {
+      nextPen -= dt;
+      var most = o.lively ? (W > 1100 ? 3 : 2) : 1;
+      if (nextPen <= 0) {
+        if (pens.length < most) {
+          pens.push(plan());
+          nextPen = o.lively ? between(0.5, 1.6) : between(2, 4);
+        } else {
+          nextPen = 0.2;
+        }
+      }
+    }
+    pens = pens.filter(function (pen) { movePen(pen, dt); return pen.phase < 3; });
+    waves = waves.filter(function (w) {
+      w.age += dt;
+      if (w.age >= w.life) return false;
+      ripple(w);
+      return true;
+    });
+    var gone = clock - LINE_FADE * 6;
+    lines = lines.filter(function (line) {
+      var k = 0;
+      while (k < line.pts.length - 1 && line.pts[k + 1].t < gone) k++;
+      if (k) line.pts.splice(0, k);
+      return line.pts.length > 1 ? line.pts[line.pts.length - 1].t >= gone : line === hand.line || pens.some(function (pen) { return pen.line === line; });
+    });
+  }
+
+  function draw(o) {
+    var c = ctx, s = dpr, n = 0, i, j, x, y, r, f, v;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.globalCompositeOperation = "source-over";
+    c.globalAlpha = 1;
+    c.clearRect(0, 0, canvas.width, canvas.height);
+
+    var since = clock - opened;
+    if (!calm && since < OPEN) {
+      var reach = (Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 60) * (1 - Math.pow(1 - since / OPEN, 3));
+      r = DOT * s;
+      for (i = 0; i < count; i++) {
+        x = ox + (i % cols) * GAP - cx;
+        y = oy + Math.floor(i / cols) * GAP - cy;
+        v = (1 - smooth(reach - 140, reach, Math.sqrt(x * x + y * y))) * dim[i];
+        if (v <= 0) continue;
+        c.globalAlpha = v;
+        c.drawImage(ring[i] ? sprite.ring : sprite.rest, (x + cx) * s - r, (y + cy) * s - r, 2 * r, 2 * r);
+      }
+      c.globalAlpha = 1;
+    } else if (grid.style.opacity === "0") {
+      grid.style.opacity = "";
+    }
+
+    r = (DOT + 0.7) * s;
+    for (i = 0; i < count; i++) {
+      var moved = pushX[i] * pushX[i] + pushY[i] * pushY[i] > 0.04;
+      if (ink[i] + light[i] < 0.012 && tip[i] < 0.012 && !moved) continue;
+      active[n++] = i;
+      if (moved) {
+        x = (ox + (i % cols) * GAP) * s;
+        y = (oy + Math.floor(i / cols) * GAP) * s;
+        c.drawImage(sprite.black, x - r, y - r, 2 * r, 2 * r);
+      }
+    }
+
+    if (o.line) {
+      c.lineCap = "butt";
+      c.lineJoin = "round";
+      c.strokeStyle = LIT;
+      lines.forEach(function (line) {
+        var pts = line.pts;
+        for (var k = 0; k < pts.length - 1; k += 4) {
+          var stop = Math.min(pts.length - 1, k + 4), mid = pts[Math.min(stop, k + 2)];
+          var alpha = 0.3 * Math.exp(-(clock - mid.t) / LINE_FADE) * (0.4 + 0.6 * mid.p) * (line.hero ? 1 : dimAt(mid.x, mid.y) * edgeAt(mid.y));
+          if (alpha < 0.01) continue;
+          c.globalAlpha = alpha;
+          c.lineWidth = (0.6 + 2.2 * mid.p) * s;
+          c.beginPath();
+          c.moveTo(pts[k].x * s, pts[k].y * s);
+          for (var q = k + 1; q <= stop; q++) c.lineTo(pts[q].x * s, pts[q].y * s);
+          c.stroke();
+        }
+      });
+    }
+
+    for (j = 0; j < n; j++) {
+      i = active[j];
+      x = (ox + (i % cols) * GAP + pushX[i]) * s;
+      y = (oy + Math.floor(i / cols) * GAP + pushY[i]) * s;
+      v = Math.min(1.3, ink[i] + light[i]);
+      f = Math.min(1, tip[i]);
+      c.globalAlpha = 1;
+      if (pushX[i] * pushX[i] + pushY[i] * pushY[i] > 0.04) {
+        r = DOT * s;
+        c.globalAlpha = dim[i];
+        c.drawImage(ring[i] ? sprite.ring : sprite.rest, x - r, y - r, 2 * r, 2 * r);
+      }
+      if (v > 0.012) {
+        r = DOT * (1 + 1.4 * Math.min(1, v)) * s;
+        c.globalAlpha = Math.min(1, v);
+        c.drawImage(sprite.lit, x - r, y - r, 2 * r, 2 * r);
+      }
+      if (f > 0.03) {
+        r = DOT * (1.3 + 1.5 * f) * s;
+        c.globalAlpha = Math.min(1, f * 1.3);
+        c.drawImage(sprite.accent, x - r, y - r, 2 * r, 2 * r);
+      }
+    }
+
+    c.globalCompositeOperation = "lighter";
+    for (j = 0; j < n; j++) {
+      i = active[j];
+      f = tip[i];
+      v = ink[i];
+      if (f < 0.05 && v < 0.08) continue;
+      x = (ox + (i % cols) * GAP + pushX[i]) * s;
+      y = (oy + Math.floor(i / cols) * GAP + pushY[i]) * s;
+      if (v >= 0.08) {
+        r = 9 * s;
+        c.globalAlpha = 0.16 * Math.min(1, v);
+        c.drawImage(sprite.shine, x - r, y - r, 2 * r, 2 * r);
+      }
+      if (f >= 0.05) {
+        r = 12 * (0.6 + 0.4 * f) * s;
+        c.globalAlpha = 0.45 * Math.min(1, f);
+        c.drawImage(sprite.halo, x - r, y - r, 2 * r, 2 * r);
+      }
+    }
+    pens.forEach(function (pen) {
+      if (pen.phase !== 1) return;
+      r = (12 + 10 * pen.p) * s;
+      c.globalAlpha = (0.25 + 0.35 * pen.p) * (pen.hero ? 1 : dimAt(pen.x, pen.y));
+      c.drawImage(sprite.halo, pen.x * s - r, pen.y * s - r, 2 * r, 2 * r);
+    });
+
+    c.globalCompositeOperation = "source-over";
+    pens.forEach(function (pen) {
+      if (pen.phase !== 1) return;
+      r = (1.6 + 1.4 * pen.p) * s;
+      c.globalAlpha = 0.9 * (pen.hero ? 1 : dimAt(pen.x, pen.y));
+      c.drawImage(sprite.accent, pen.x * s - r, pen.y * s - r, 2 * r, 2 * r);
+    });
+    c.globalAlpha = 1;
+    return n;
+  }
+
+  function frame(now) {
+    raf = 0;
+    if (!alive || !visible) { last = 0; return; }
+    if (!sized) sized = layout();
+    if (!sized) { raf = requestAnimationFrame(frame); return; }
+    var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+    last = now;
+    clock += dt;
+    shift();
+    var o = options();
+    paints(o.accent);
+    step(dt, o);
+    var lit = draw(o);
+    if (calm && !lit && !waves.length && !hand.down && hand.seen < 0.01) { last = 0; return; }
+    raf = requestAnimationFrame(frame);
+  }
+  function wake() {
+    if (!raf && alive && visible) raf = requestAnimationFrame(frame);
+  }
+
+  function local(e) {
+    var box = canvas.getBoundingClientRect();
+    var x = e.clientX - box.left, y = e.clientY - box.top;
+    return { x: x, y: y, inside: x >= 0 && y >= 0 && x <= box.width && y <= box.height };
+  }
+  function weightOf(e, x, y) {
+    if (e.pointerType === "pen" && e.pressure > 0) return e.pressure;
+    var time = Math.max(1, e.timeStamp - hand.t), speed = Math.hypot(x - hand.x, y - hand.y) / time * 1000;
+    var goal = Math.min(1, Math.max(0.22, 1.1 - speed / 1500));
+    return hand.p + (goal - hand.p) * 0.3;
+  }
+  function onMove(e) {
+    if (e.pointerType === "touch") return;
+    if (hand.down && e.pointerId === hand.id) {
+      var list = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
+      if (!list.length) list = [e];
+      list.forEach(function (one) {
+        var at = local(one), p = weightOf(one, at.x, at.y);
+        stroke(hand.x, hand.y, at.x, at.y, hand.p, p);
+        if (hand.line) hand.line.pts.push({ x: at.x, y: at.y, p: p, t: clock });
+        hand.x = at.x;
+        hand.y = at.y;
+        hand.p = p;
+        hand.t = one.timeStamp;
+      });
+    } else {
+      var spot = local(e);
+      hand.x = spot.x;
+      hand.y = spot.y;
+      hand.t = e.timeStamp;
+    }
+    hand.over = local(e).inside;
+    wake();
+  }
+  function onDown(e) {
+    if (e.button !== 0) return;
+    var at = local(e);
+    wave(at.x, at.y, 130, 0.45, 1);
+    if (e.pointerType !== "touch") {
+      hand.down = true;
+      hand.id = e.pointerId;
+      hand.x = at.x;
+      hand.y = at.y;
+      hand.t = e.timeStamp;
+      hand.over = true;
+      hand.p = e.pointerType === "pen" && e.pressure > 0 ? e.pressure : 0.6;
+      hand.line = { pts: [{ x: at.x, y: at.y, p: hand.p, t: clock }] };
+      lines.push(hand.line);
+      stamp(at.x, at.y, hand.p);
+      try { canvas.setPointerCapture(e.pointerId); } catch (ignored) {}
+    }
+    wake();
+  }
+  function onUp(e) {
+    if (e.pointerId !== hand.id) return;
+    hand.down = false;
+    hand.line = null;
+    hand.id = -1;
+  }
+  function onLeave() { hand.over = false; }
+
+  window.addEventListener("pointermove", onMove, { passive: true });
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("pointercancel", onUp);
+  window.addEventListener("blur", onLeave);
+  document.documentElement.addEventListener("pointerleave", onLeave);
+  canvas.addEventListener("pointerdown", onDown);
+  root.addEventListener("focusin", wake);
+  root.addEventListener("focusout", wake);
+
+  var resized = function () { sized = false; wake(); };
+  var sizeWatch = window.ResizeObserver ? new ResizeObserver(resized) : null;
+  if (sizeWatch) {
+    sizeWatch.observe(canvas);
+    Array.prototype.forEach.call(root.querySelectorAll("[data-grid-quiet], [data-grid-anchor], [data-grid-frame], [data-grid-snap]"), function (el) {
+      sizeWatch.observe(el.hasAttribute("data-grid-anchor") ? el.parentElement : el);
+    });
+  } else {
+    window.addEventListener("resize", resized);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resized);
+  var viewWatch = window.IntersectionObserver ? new IntersectionObserver(function (entries) {
+    visible = entries[entries.length - 1].isIntersecting;
+    wake();
+  }) : null;
+  if (viewWatch) viewWatch.observe(canvas);
+  canvas.gridRemeasure = function () {
+    if (!alive || !sized) return;
+    layout();
+    wake();
   };
-
-  // A wheel or trackpad gesture, however small or long, moves exactly one slide. Left to
-  // itself the browser returns to the slide it was on unless the gesture went past half
-  // of the screen. A trackpad goes on sending smaller and smaller movements after the
-  // fingers lift, so a new gesture is one that follows a pause or grows again.
-  var lastWheel = 0, lastSize = 0, moved = 0, armed = false;
-  window.addEventListener("wheel", function (event) {
-    if (!page.classList.contains("snaps") || event.ctrlKey) return;
-    var size = Math.abs(event.deltaY);
-    if (size <= Math.abs(event.deltaX)) return;
-    event.preventDefault();
-    var now = performance.now();
-    var ready = now - turned > TURN;
-    if (now - lastWheel > QUIET || (ready && !armed && size > lastSize * 1.5 + 3)) {
-      moved = 0;
-      armed = true;
-    }
-    lastWheel = now;
-    lastSize = size;
-    if (!armed) return;
-    moved += event.deltaY * (event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? window.innerHeight : 1);
-    if (ready && Math.abs(moved) >= NUDGE) {
-      armed = false;
-      turn(moved > 0 ? 1 : -1);
-    }
-  }, { passive: false });
-
-  // Bringing the contents of a slide in, one after another.
-  if (calm || !("IntersectionObserver" in window)) return;
-
-  var settle = function (item) {
-    item.classList.remove("reveal-item", "is-shown");
-    item.style.transitionDelay = "";
+  canvas.gridEdge = function (top, depth) {
+    var next = top == null || !(depth > 0) ? null : { top: top, depth: depth };
+    var key = next ? Math.round(next.top) + " " + Math.round(next.depth) : "";
+    if (key === edgeKey) return;
+    edgeKey = key;
+    edge = next;
+    if (alive && count) { paintPaper(); wake(); }
   };
+  canvas.gridUnderline = function (el) {
+    if (calm || !alive || !sized || !el) return;
+    var line = el.querySelector("[data-grid-line]"), at = line && spot(line, true), head = spot(el, true);
+    if (!head || !head.w) return;
+    pens.push(flourish({ left: head.x, right: head.x + head.w, y: at ? at.y : head.y + head.h * 0.8, h: head.h }, false));
+    nextPen = Math.max(nextPen, 2.2);
+    wake();
+  };
+  wake();
 
-  // A page saved from the canvas mid-preview could carry these marks. Start clean.
-  each(document.querySelectorAll(".reveal-item"), settle);
+  return function stop() {
+    alive = false;
+    canvas.gridUnderline = canvas.gridRemeasure = canvas.gridEdge = null;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    window.removeEventListener("pointermove", onMove);
+    window.removeEventListener("pointerup", onUp);
+    window.removeEventListener("pointercancel", onUp);
+    window.removeEventListener("blur", onLeave);
+    document.documentElement.removeEventListener("pointerleave", onLeave);
+    canvas.removeEventListener("pointerdown", onDown);
+    root.removeEventListener("focusin", wake);
+    root.removeEventListener("focusout", wake);
+    snaps.forEach(function (el) { el.style.transform = ""; el.gridShift = null; });
+    if (sizeWatch) sizeWatch.disconnect(); else window.removeEventListener("resize", resized);
+    if (viewWatch) viewWatch.disconnect();
+  };
+};
+var makeHow = function (scroller, howRoom, glideTo, calm, getProps) {
+  var N = 4, STEP = 0.9, TAIL = 0.4;
+  var q = function (sel) { return howRoom.querySelector(sel); };
+  var qa = function (sel) { return Array.prototype.slice.call(howRoom.querySelectorAll(sel)); };
+  var titleEl = q(".hw-title"), copy = q(".hw-copy"), slides = qa(".hw-slide"), media = q(".hw-media");
+  var vids = qa(".hw-vid"), on = vids.map(function () { return false; });
+  var clamp = function (x) { return Math.min(1, Math.max(0, x)); };
+  var ease = function (x) { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var lastSize = "";
 
-  var items;
-  try {
-    // Headings, paragraphs, list items, feature rows and the drawing hint. Not the pieces
-    // inside a feature row, a list item or the hint, which arrive with their parent, and
-    // not the note under the drawing surface, which has to be readable from the start.
-    items = document.querySelectorAll(
-      ".slide :is(h1, h2, p, li, .feature, .draw-hint):not(.feature *, li *, .draw-hint *, .surface-note)"
-    );
-  } catch (unsupported) {
-    return;
-  }
-  if (!items.length) return;
+  var toEnd = function (v) {
+    var go = function () { if (v.duration) { try { v.currentTime = Math.max(0, v.duration - 0.05); } catch (e) { } } };
+    if (v.readyState >= 1) go(); else v.addEventListener("loadedmetadata", go, { once: true });
+  };
+  vids.forEach(function (v) {
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = false;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    if (calm) toEnd(v);
+  });
+  var start = function (i) {
+    var v = vids[i];
+    if (!v) return;
+    if (calm) { toEnd(v); return; }
+    try { v.currentTime = 0; } catch (e) { }
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function () { });
+  };
+  var halt = function (i) { var v = vids[i]; if (v && !v.paused) v.pause(); };
 
-  each(items, function (item) { item.classList.add("reveal-item"); });
-  page.classList.add("reveal-on");   // from here on the items wait out of sight
-
-  var waiting = [];     // items in view whose turn has not come
-  var since = 0;        // when the oldest of them came into view
-  var timer = 0;
-  var free = 0;         // the time the next item may start
-  var opened = false;   // whether the first screen has started
-
-  // Everything that has come into view starts, in the order it is written on the page:
-  // down the left column before the right one, whichever reached the screen first.
-  function start() {
-    var now = performance.now();
-    timer = 0;
-    opened = true;
-    free = Math.min(free, now + 2 * STEP);   // a new slide does not wait for the last one to finish
-    var step = Math.min(STEP, SPAN / Math.max(waiting.length - 1, 1));   // a full slide does not take longer
-    waiting.sort(function (a, b) {
-      return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+  var paint = function (s, h, w) {
+    var key = w + " " + h;
+    if (key !== lastSize) { lastSize = key; howRoom.style.height = Math.round(h * (1 + N * STEP + TAIL)) + "px"; }
+    var p = (s - howRoom.offsetTop) / h;
+    var a = ease((p + 0.85) / 0.55), b = ease((p + 0.72) / 0.55), c = ease((p + 0.8) / 0.6);
+    titleEl.style.opacity = a.toFixed(3); titleEl.style.translate = "0 " + (28 * (1 - a)).toFixed(1) + "px";
+    media.style.opacity = c.toFixed(3); media.style.translate = "0 " + (40 * (1 - c)).toFixed(1) + "px";
+    copy.style.opacity = b.toFixed(3); copy.style.translate = "0 " + (28 * (1 - b)).toFixed(1) + "px";
+    var shown = 0;
+    slides.forEach(function (sl, i) {
+      var come = i === 0 ? 1 : ease((p - i * STEP - 0.02) / 0.14), go = i === N - 1 ? 0 : ease((p - (i + 1) * STEP + 0.16) / 0.14);
+      var o = come * (1 - go);
+      sl.style.opacity = o.toFixed(3);
+      sl.style.translate = "0 " + (20 * (1 - come) - 20 * go).toFixed(1) + "px";
+      sl.style.visibility = o < 0.005 ? "hidden" : "";
+      if (o > 0.5) sl.removeAttribute("aria-hidden"); else sl.setAttribute("aria-hidden", "true");
+      var v = vids[i];
+      if (!v) return;
+      var seen = o * (i === 0 ? b : 1);
+      v.style.opacity = (i === 0 ? o * b : o).toFixed(3);
+      shown = Math.max(shown, i === 0 ? o * b : o);
+      v.style.visibility = seen < 0.005 ? "hidden" : "visible";
+      if (seen > 0.02 && !on[i]) { on[i] = true; start(i); }
+      else if (seen <= 0.002 && on[i]) { on[i] = false; halt(i); }
     });
-    waiting.forEach(function (item) {
-      var wait = Math.max(free - now, 0);
-      free = now + wait + step;
-      item.style.transitionDelay = Math.round(wait) + "ms";
-      item.classList.add("is-shown");
-      setTimeout(function () { settle(item); }, wait + ARRIVE);
+    media.style.setProperty("--hw-shown", shown.toFixed(3));
+  };
+  return {
+    paint: paint,
+    stop: function () { vids.forEach(function (v, i) { on[i] = false; if (!v.paused) v.pause(); }); }
+  };
+};
+var makeApps = function (scroller, apRoom, calm) {
+  var q = function (sel) { return apRoom.querySelector(sel); };
+  var qa = function (sel) { return Array.prototype.slice.call(apRoom.querySelectorAll(sel)); };
+  var leadEl = q(".ap-lead"), rowsEl = q(".ap-wall"), note = q(".ap-note");
+  var clamp = function (x) { return Math.min(1, Math.max(0, x)); };
+  var ease = function (x) { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var rows = qa(".ap-band").map(function (b) {
+    var sets = b.querySelectorAll(".ap-set");
+    return { band: b, track: b.querySelector(".ap-track"), set: sets[0], set2: sets[1], items: Array.prototype.slice.call(sets[0].children),
+      right: b.getAttribute("data-way") === "right", k: parseFloat(b.getAttribute("data-speed")) || 1, off: 0, w: 0 };
+  });
+  var speed = 40, gain = 1, want = 1, raf = 0, last = 0, inView = false, moved = false, dirty = true;
+  if (calm) apRoom.classList.add("ap-calm");
+
+  var main = rows.filter(function (r) { return r.band.classList.contains("ap-main"); })[0];
+  var lead = function (r) {
+    if (r !== main) return 0;
+    var br = r.band.getBoundingClientRect(), lr = leadEl.getBoundingClientRect();
+    return lr.right <= br.left + 1 ? 46 : Math.max(0, lr.left + (parseFloat(getComputedStyle(leadEl).paddingLeft) || 0) - br.left);
+  };
+  var fill = function (r) {
+    var bw = r.band.getBoundingClientRect().width, n = 0;
+    while (r.set.getBoundingClientRect().width < bw + 1 && n++ < 8) {
+      [r.set, r.set2].forEach(function (s) {
+        r.items.forEach(function (it) {
+          var c = it.cloneNode(true);
+          c.setAttribute("aria-hidden", "true");
+          Array.prototype.forEach.call(c.querySelectorAll("img"), function (im) { im.alt = ""; });
+          s.appendChild(c);
+        });
+      });
+    }
+  };
+  var measure = function () {
+    dirty = false;
+    rows.forEach(function (r) {
+      var L = moved ? 0 : lead(r);
+      if (!calm) fill(r);
+      r.w = r.set.getBoundingClientRect().width;
+      if (!moved && r.w > 0) r.off = r.right ? L % r.w : ((r.w - L) % r.w + r.w) % r.w;
     });
-    waiting = [];
-  }
-
-  function schedule() {
-    if (!waiting.length) return;
-    clearTimeout(timer);
-    var now = performance.now();
-    var left = Math.max(since + PATIENCE - now, 0);
-    var into = now - turned;   // how far into a move to the next slide, if the wheel started one
-    // During such a move the contents start as the slide lands. Other scrolling is waited out.
-    timer = setTimeout(start, into < TURN ? Math.max(LAND - into, 0) : Math.min(PAUSE, left));
-  }
-
-  var watcher = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      if (!waiting.length) since = performance.now();
-      waiting.push(entry.target);
-      watcher.unobserve(entry.target);
+  };
+  var place = function () {
+    rows.forEach(function (r) {
+      var x = r.right ? r.off - r.w : -r.off;
+      r.track.style.transform = "translate3d(" + x.toFixed(2) + "px,0,0)";
     });
-    if (opened) schedule();
-    else if (waiting.length) start();   // the first screen starts at once
-  }, { rootMargin: "0px 0px -60px 0px", threshold: 0.1 });
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { dirty = true; if (!moved && !calm) { measure(); place(); } });
 
-  window.addEventListener("scroll", schedule, { passive: true });
-  each(items, function (item) { watcher.observe(item); });
-})();
+  var tick = function (now) {
+    raf = 0;
+    if (!inView) { last = 0; return; }
+    var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+    last = now;
+    gain += (want - gain) * (1 - Math.pow(0.03, dt));
+    if (dirty) measure();
+    rows.forEach(function (r) {
+      r.off += speed * r.k * gain * dt;
+      if (r.w > 0) r.off = r.off % r.w;
+    });
+    place();
+    raf = requestAnimationFrame(tick);
+  };
+  var run = function () { if (!raf && !calm) { last = 0; raf = requestAnimationFrame(tick); } };
+  var onEnter = function () { want = 0; }, onLeave = function () { want = 1; };
+  rowsEl.addEventListener("pointerenter", onEnter);
+  rowsEl.addEventListener("pointerleave", onLeave);
+  var lastSize = "";
+
+  var paint = function (s, h, w) {
+    var key = w + " " + h;
+    if (key !== lastSize) { lastSize = key; dirty = true; speed = 40 * Math.min(1.25, Math.max(0.7, w / 1280)); }
+    var top = apRoom.offsetTop, p = (s + h - top) / h;
+    inView = s + h > top - 40 && s < top + apRoom.offsetHeight + 40;
+    var a = ease((p - 0.2) / 0.45), c = ease((p - 0.5) / 0.45);
+    leadEl.style.opacity = a.toFixed(3); leadEl.style.translate = "0 " + (24 * (1 - a)).toFixed(1) + "px";
+    rows.forEach(function (r) {
+      var b = ease((p - (parseFloat(r.band.getAttribute("data-at")) || 0.3)) / 0.45);
+      r.band.style.opacity = b.toFixed(3);
+      r.band.style.translate = "0 " + (20 * (1 - b)).toFixed(1) + "px";
+    });
+    if (note) note.style.opacity = c.toFixed(3);
+    if (calm) return;
+    if (!moved) { if (dirty) { measure(); place(); } if (p > 0.3) moved = true; }
+    if (inView && moved) run();
+  };
+  return {
+    paint: paint,
+    stop: function () {
+      inView = false;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      rowsEl.removeEventListener("pointerenter", onEnter);
+      rowsEl.removeEventListener("pointerleave", onLeave);
+    }
+  };
+};
+var makeFoot = function (scroller, ftRoom, glideTo, calm) {
+  var markEl = ftRoom.querySelector(".ft-mark"), word = ftRoom.querySelector(".ft-word");
+  var lastW = 0, inkH = 0, pen = document.createElement("canvas").getContext("2d");
+  var fit = function () {
+    var w = markEl.clientWidth;
+    if (!w) return;
+    lastW = w;
+    word.style.fontSize = "100px"; word.style.lineHeight = ""; word.style.marginTop = ""; markEl.style.height = ""; inkH = 0;
+    var at100 = word.getBoundingClientRect().width;
+    if (!(at100 > 0)) return;
+    var size = 100 * w / at100;
+    word.style.fontSize = size.toFixed(2) + "px";
+    if (!pen) return;
+    pen.font = "900 " + size.toFixed(2) + "px " + getComputedStyle(word).fontFamily;
+    var m = pen.measureText(word.textContent);
+    if (!(m.fontBoundingBoxAscent > 0) || !(m.actualBoundingBoxAscent > 0)) return;
+    var up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent, top = m.actualBoundingBoxAscent, low = Math.max(0, m.actualBoundingBoxDescent);
+    word.style.lineHeight = (up + down).toFixed(2) + "px";
+    word.style.marginTop = (top - up - 1).toFixed(2) + "px";
+    inkH = top + low + 2;
+    markEl.style.height = inkH.toFixed(2) + "px";
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
+  var onGo = function (e) {
+    var a = e.target.closest ? e.target.closest("[data-go]") : null;
+    if (!a) return;
+    var to = scroller.querySelector(a.getAttribute("data-go") === "how" ? ".hw-room" : ".ap-room");
+    if (!to) return;
+    e.preventDefault();
+    if (calm) scroller.scrollTop = to.offsetTop; else glideTo(to.offsetTop);
+  };
+  ftRoom.addEventListener("click", onGo);
+  var paint = function (s, h, w) {
+    if (markEl.clientWidth !== lastW) fit();
+    var top = ftRoom.offsetTop + markEl.offsetTop, mh = markEl.offsetHeight || 1;
+    var end = s >= scroller.scrollHeight - h - 1;
+    var p = calm || end ? 1 : Math.min(1, Math.max(0, (s + h - top) / mh));
+    word.style.transform = "translateY(" + (0.5 * (inkH || mh) * (1 - p)).toFixed(2) + "px)";
+  };
+  return { paint: paint, stop: function () { ftRoom.removeEventListener("click", onGo); } };
+};
+
+var self = this;
+var OUT = [0.05, 0.45], IN = [0.5, 0.9], CROSS = 1.2, FADE = 0.8, HOLD = 0.4, STAY = CROSS + FADE + HOLD;
+var SCENE = 1099 / 2099, FOCUS = 0.55, GLIDE = 0.075;
+var calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+var scroller = null, room = null, box = null, photo = null, layer = null, canvas = null;
+var cue = null, chip = null, screen1 = null, screen2 = null, title = null, cards = null, hero = null, cta = null, how = null, apps = null, foot = null;
+var ease = function (x) { x = Math.min(1, Math.max(0, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+var clamp = function (x) { return Math.min(1, Math.max(0, x)); };
+var span = function (u, r) { return ease((u - r[0]) / (r[1] - r[0])); };
+var lastKey = "", underlined = false, showing = 1, field2 = null, howEl = null;
+var paint = function () {
+  if (!scroller) return;
+  var h = scroller.clientHeight, w = scroller.clientWidth, s = scroller.scrollTop, u = s / h;
+  var aspect = photo.naturalWidth && photo.naturalHeight ? photo.naturalWidth / photo.naturalHeight : 2560 / 2099;
+  var k = SCENE / aspect, r = 0.6 / k;
+  var w0 = w >= h ? Math.min(w, Math.max(0.8 * w, r * h)) : Math.min(2 * w, Math.max(w, r * h));
+  var key = [w, h, w0].join(" ");
+  if (key !== lastKey) {
+    lastKey = key;
+    room.style.height = Math.round(h * (1 + STAY)) + "px";
+    var ih = w0 / aspect, left = w / 2 - (w0 > w ? FOCUS : 0.5) * w0;
+    left = Math.min(Math.max(left, Math.min(0, w - w0)), Math.max(0, w - w0));
+    photo.style.width = w0 + "px"; photo.style.height = ih + "px"; photo.style.left = left + "px";
+    var side = w0 < w ? Math.min(8, 60 * (w - w0) / w0) : 0;
+    photo.style.webkitMaskImage = photo.style.maskImage = "linear-gradient(90deg, transparent 0%, #000 " + side.toFixed(2) + "%, #000 " + (100 - side).toFixed(2) + "%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 10%, #000 96%, transparent 100%)";
+    photo.style.webkitMaskComposite = "source-in"; photo.style.maskComposite = "intersect";
+    hero.style.height = Math.max(240, h - k * w0) + "px";
+  }
+  var out = span(u, OUT), come = span(u, IN), cardsIn = span(u, [IN[0] + 0.08, IN[1] + 0.08]);
+  var a = clamp((u - CROSS) / FADE), leave = ease(a / 0.5);
+  screen1.style.opacity = String(1 - out);
+  var c = 1 - clamp(u / 0.06);
+  cue.style.opacity = c.toFixed(3);
+  cue.style.visibility = c < 0.01 ? "hidden" : "";
+  screen1.style.translate = "0 " + (-24 * out).toFixed(1) + "px";
+  screen1.style.visibility = out > 0.995 ? "hidden" : "";
+  title.style.opacity = String(come * (1 - leave));
+  title.style.translate = "0 " + ((1 - come) * 24 - 28 * ease(a)).toFixed(1) + "px";
+  cards.style.opacity = String(cardsIn * (1 - leave));
+  cards.style.translate = "0 " + ((1 - cardsIn) * 24 - 28 * ease(a)).toFixed(1) + "px";
+  var two = cardsIn * (1 - leave);
+  screen2.style.visibility = Math.max(come, cardsIn) * (1 - leave) < 0.005 ? "hidden" : "";
+  screen2.classList.toggle("inert", two < 0.5);
+  var now = u < (OUT[1] + IN[0]) / 2 ? 1 : 2;
+  if (now !== showing) {
+    showing = now;
+    if (now === 1) { screen2.setAttribute("data-grid-off", ""); screen1.removeAttribute("data-grid-off"); }
+    else { screen1.setAttribute("data-grid-off", ""); screen2.removeAttribute("data-grid-off"); }
+    if (canvas.gridRemeasure) canvas.gridRemeasure();
+  }
+  if (u < 0.3) underlined = false;
+  if (!underlined && come > 0.6 && a === 0 && canvas.gridUnderline) { underlined = true; canvas.gridUnderline(title); }
+  var strength = self.props.photoStrength ?? 0.6;
+  var gone = ease(a / 0.6);
+  layer.style.setProperty("--dots", String(1 - gone));
+  layer.style.visibility = gone > 0.999 ? "hidden" : "";
+  photo.style.opacity = String(strength * ease((a - 0.2) / 0.8));
+  photo.style.scale = String(1.06 - 0.06 * ease(a));
+  var d = Math.max(0, s - h * STAY);
+  var heroIn = ease((a - 0.55) / 0.45);
+  hero.style.opacity = String(heroIn);
+  hero.style.transform = "translateY(" + ((1 - heroIn) * 18 + (calm ? 0 : 0.12 * Math.min(d, h))).toFixed(1) + "px)";
+  hero.style.visibility = heroIn < 0.01 ? "hidden" : "";
+  hero.style.pointerEvents = heroIn > 0.5 ? "" : "none";
+  if (how) how.paint(s, h, w);
+  if (apps) apps.paint(s, h, w);
+  if (foot) foot.paint(s, h, w);
+  if (field2 && field2.gridEdge && howEl) { var below = howEl.offsetTop - s; field2.gridEdge(below > 0 ? 0 : null, below); }
+};
+var glide = { pos: 0, goal: 0, raf: 0, last: 0 };
+var tick = function (now) {
+  glide.raf = 0;
+  var dt = glide.last ? Math.min(0.05, (now - glide.last) / 1000) : 1 / 60;
+  glide.last = now;
+  var diff = glide.goal - glide.pos;
+  if (Math.abs(diff) < 0.4) { glide.pos = glide.goal; scroller.scrollTop = glide.pos; glide.last = 0; return; }
+  glide.pos += diff * (1 - Math.pow(1 - GLIDE, dt * 60));
+  scroller.scrollTop = glide.pos;
+  glide.raf = requestAnimationFrame(tick);
+};
+var glideTo = function (y) {
+  var max = scroller.scrollHeight - scroller.clientHeight;
+  if (!glide.raf) glide.pos = scroller.scrollTop;
+  glide.goal = Math.max(0, Math.min(max, y));
+  if (!glide.raf) { glide.last = 0; glide.raf = requestAnimationFrame(tick); }
+};
+var onWheel = function (e) {
+  if (calm || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  e.preventDefault();
+  var unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? scroller.clientHeight : 1;
+  glideTo((glide.raf ? glide.goal : scroller.scrollTop) + e.deltaY * unit);
+};
+var onScroll = function () {
+  if (glide.raf && Math.abs(scroller.scrollTop - glide.pos) > 3) { cancelAnimationFrame(glide.raf); glide.raf = 0; glide.last = 0; }
+  paint();
+};
+var toNext = function (e) {
+  e.preventDefault();
+  if (calm) scroller.scrollTop = room.offsetHeight; else glideTo(room.offsetHeight);
+};
+var toTwo = function (e) {
+  e.preventDefault();
+  if (calm) scroller.scrollTop = scroller.clientHeight; else glideTo(scroller.clientHeight);
+};
+var tries = 0;
+var begin = function () {
+  scroller = document.querySelector(".hs-scroller");
+  canvas = document.getElementById("dot-field");
+  var grid = document.getElementById("dot-grid");
+  if (!scroller || !canvas || !grid) { if (tries++ < 60) self.retry = requestAnimationFrame(begin); return; }
+  room = scroller.querySelector(".hs-room");
+  box = scroller.querySelector(".hs-photo-box"); photo = scroller.querySelector(".hs-photo");
+  screen1 = scroller.querySelector(".screen-1"); screen2 = scroller.querySelector(".screen-2");
+  title = scroller.querySelector(".get-title"); cards = scroller.querySelector(".get-cards");
+  hero = scroller.querySelector(".desk-hero"); cta = scroller.querySelector(".desk-cta");
+  layer = canvas.parentElement;
+  scroller.addEventListener("scroll", onScroll, { passive: true });
+  scroller.addEventListener("wheel", onWheel, { passive: false });
+  photo.addEventListener("load", function () { lastKey = ""; paint(); });
+  cta.addEventListener("click", toNext);
+  cue = scroller.querySelector(".scroll-cue"); chip = cue.querySelector(".scroll-chip");
+  chip.addEventListener("click", toTwo);
+  var onResize = function () { lastKey = ""; paint(); };
+  window.addEventListener("resize", onResize);
+  self.unhook = function () {
+    scroller.removeEventListener("scroll", onScroll); scroller.removeEventListener("wheel", onWheel);
+    window.removeEventListener("resize", onResize); cta.removeEventListener("click", toNext); chip.removeEventListener("click", toTwo);
+    if (glide.raf) cancelAnimationFrame(glide.raf);
+    if (how) how.stop();
+    if (apps) apps.stop();
+    if (foot) foot.stop();
+  };
+  how = makeHow(scroller, scroller.querySelector(".hw-room"), glideTo, calm, function () { return self.props; });
+  apps = makeApps(scroller, scroller.querySelector(".ap-room"), calm);
+  foot = makeFoot(scroller, scroller.querySelector(".ft-room"), glideTo, calm);
+  self.repaint = paint;
+  self.poll = setInterval(paint, 300);
+  paint();
+  var goTo = (location.hash || "").slice(1);
+  if (goTo === "how-it-works" || goTo === "works-with") { var at = document.getElementById(goTo); if (at) { scroller.scrollTop = at.offsetTop; paint(); } }
+  self.stopField = startDotField(canvas, grid, function () { return self.props; });
+  field2 = document.getElementById("dot-field-2"); howEl = scroller.querySelector(".hw-room");
+  var grid2 = document.getElementById("dot-grid-2");
+  if (field2 && grid2) self.stopField2 = startDotField(field2, grid2, function () { var o = {}; for (var k in self.props) o[k] = self.props[k]; o.pens = false; return o; });
+};
+begin();
+
+}
+componentDidUpdate() {
+if (this.repaint) this.repaint();
+}
+componentWillUnmount() {
+if (this.retry) cancelAnimationFrame(this.retry);
+if (this.unhook) this.unhook();
+if (this.poll) clearInterval(this.poll);
+if (this.stopField) this.stopField();
+if (this.stopField2) this.stopField2();
+}
+}
+new Component({"activity": "Calm", "accent": "#D6FA4B", "inkLine": true, "photoStrength": 0.6}).componentDidMount();
+(function () { var s = document.querySelector(".hs-scroller, .pv-scroller"); if (s && !location.hash) s.focus({ preventScroll: true }); })();
 </script>
 </body>
 </html>

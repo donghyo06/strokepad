@@ -5,35 +5,79 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StrokePad support</title>
 <meta name="description" content="How to set up StrokePad, connect an iPad to a Mac or PC, and fix common problems.">
-<meta name="theme-color" content="#0C0D0F">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="StrokePad support">
 <meta property="og:description" content="How to set up StrokePad, connect an iPad to a Mac or PC, and fix common problems.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0C0D0F}
-a:hover{text-decoration-color:#D6FA4B !important}
-:focus-visible{outline:2px solid #D6FA4B;outline-offset:3px;border-radius:6px}
-.top nav a:hover{color:#ECEEE4 !important}
-.button:hover{background:#F6FFA6 !important;border-color:#F6FFA6 !important}
-.button.quiet:hover{background:transparent !important;border-color:#ECEEE4 !important}
-.button.pending:hover{border-color:#3A3D46 !important}
-.doc li::marker{color:#A3A796}
-.hero-stroke{animation:draw 1.3s cubic-bezier(.6,0,.25,1) .15s backwards}
-@keyframes draw{from{clip-path:inset(0 100% 0 0)}}
-@media (max-width:578px){
-.feature{grid-template-columns:1fr !important;gap:12.75px !important}
-.specimen{max-width:221px}
-.hero{padding-top:127.5px !important;padding-bottom:93.5px !important}
-.hero-stroke{width:120% !important;right:-34% !important;top:2% !important;opacity:.3 !important}
-.surface-note{left:clamp(21.25px, 5vw, 76.5px);text-align:left !important}
-}
-@media (prefers-reduced-motion:reduce){.hero-stroke{animation:none}}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url(../assets/fonts/source-sans-3-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url(../assets/fonts/source-sans-3-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 </style>
 <style>
-html{background:#0C0D0F;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;background:#000000;overflow:hidden}
+.pv-scroller{scrollbar-width:none;font-family:'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;color:#ECEEE4;-webkit-text-size-adjust:100%}
+.pv-scroller::-webkit-scrollbar{display:none}
+.pv-scroller:focus-visible{outline:none}
+.pv-scroller :focus-visible{outline:2px solid #D6FA4B;outline-offset:3px;border-radius:6px}
+.pv-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px max(24px,8.9vw);pointer-events:none}
+.pv-top a{pointer-events:auto;text-decoration:none}
+.pv-brand{font-weight:900;font-size:22px;line-height:1;letter-spacing:-.03em;color:#ECEEE4}
+.pv-top nav{display:flex;gap:clamp(16px,3vw,30px);font-size:16px}
+.pv-top nav a{color:#A2A59A;white-space:nowrap}
+.pv-top nav a:hover,.pv-top nav a[aria-current]{color:#ECEEE4}
+.pv-main{position:relative;z-index:1;padding:clamp(48px,9vh,104px) max(24px,8.9vw) 0;pointer-events:none}
+.pv-main h1,.pv-main h2,.pv-main h3,.pv-main p,.pv-main ul{pointer-events:auto}
+.pv-col{width:100%;max-width:646px;margin:0 auto}
+.pv-head{width:fit-content;max-width:646px}
+.pv-main h1{margin:0;font-weight:900;font-size:clamp(37.4px,5vw,57.8px);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+.pv-summary{margin:30px 0 1em;max-width:578px;font-weight:700;font-size:22.95px;line-height:1.4;color:var(--pv-accent,#D6FA4B)}
+.pv-date{margin:0;font-size:15.64px;color:#A2A59A}
+.pv-sec{width:fit-content;max-width:646px;margin-top:88px;font-size:17px;line-height:1.6;color:#C4C7BA}
+.pv-sec h2{margin:0 0 14px;font-weight:800;font-size:22.1px;line-height:1.15;letter-spacing:-.015em;color:#ECEEE4;text-wrap:balance}
+.pv-sec h3{margin:27px 0 8px;font-weight:700;font-size:18.7px;line-height:1.2;letter-spacing:-.01em;color:#ECEEE4}
+.pv-sec p{margin:0 0 1em}
+.pv-sec p:last-child,.pv-sec ul:last-child{margin-bottom:0}
+.pv-sec ul{margin:0 0 1em;padding-left:20.4px}
+.pv-sec li{margin-bottom:.55em}
+.pv-sec li::marker{color:#6A6D64}
+.pv-sec a{color:#ECEEE4;text-decoration:underline;text-decoration-color:#3A3D46;text-decoration-thickness:2px;text-underline-offset:.2em}
+.pv-sec a:hover{text-decoration-color:#D6FA4B}
+.pv-sec a.button{display:inline-block;margin-top:7px;padding:14.45px 23.8px;border:2px solid var(--pv-accent,#D6FA4B);border-radius:999px;background:var(--pv-accent,#D6FA4B);color:#0C0D0F;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none}
+.pv-sec a.button:hover{background:#F6FFA6;border-color:#F6FFA6}
+.pv-brand,.pv-top nav a,.pv-head,.pv-sec,.ft-col,.ft-copy,.ft-marks{position:relative;isolation:isolate}
+.pv-brand::before,.pv-top nav a::before,.pv-head::before,.pv-sec::before,.ft-col::before,.ft-copy::before,.ft-marks::before{content:"";position:absolute;inset:-16px -22px;z-index:-1;background:rgba(0,0,0,.7);filter:blur(16px);pointer-events:none}
+.pv-brand::before,.pv-top nav a::before{inset:-10px -14px;filter:blur(10px)}
+.ft-room{pointer-events:none;font-family:'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif}
+.ft-room a{pointer-events:auto;color:#A2A59A;text-decoration:none}
+.ft-room a:hover,.ft-room a:focus-visible{color:#ECEEE4;text-decoration:underline;text-underline-offset:.2em}
+.ft-room a[aria-current]{color:#ECEEE4}
+.ft-cols{display:grid;grid-template-columns:repeat(3,minmax(0,240px));column-gap:clamp(24px,4vw,64px);row-gap:36px;padding:0 max(24px,8.9vw)}
+.ft-col{justify-self:start}
+.ft-col h3{margin:0 0 16px;font-weight:700;font-size:16px;line-height:1.3;color:#ECEEE4}
+.ft-col ul{margin:0;padding:0;list-style:none}
+.ft-col li{margin:0 0 10px;font-weight:400;font-size:15px;line-height:1.35}
+.ft-legal{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;column-gap:48px;row-gap:12px;margin-top:clamp(56px,9vh,96px);padding:0 max(24px,8.9vw);font-size:12px;line-height:1.5;color:#6A6D64}
+.ft-legal p{margin:0}
+.ft-copy{display:flex;flex-wrap:wrap;gap:6px 10px;white-space:nowrap}
+.ft-copy a{color:#8A8D82}
+.ft-marks{flex:1 1 420px;max-width:720px}
+.ft-mark{margin-top:clamp(28px,5vh,56px);overflow:hidden;line-height:0}
+.ft-word{display:block;width:max-content;margin:0 auto;padding-right:.045em;font-weight:900;font-size:22vw;line-height:.8;letter-spacing:-.045em;color:#ECEEE4;white-space:nowrap;will-change:transform}
+@media (max-width:640px){
+.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 22px}
+.ft-legal{padding:0 22px;font-size:11px}
+}
+@media (max-width:640px){
+.pv-top,.pv-main{padding-left:22px;padding-right:22px}
+.pv-sec{margin-top:64px}
+}
+</style>
+<style>
+html{background:#000000;-webkit-text-size-adjust:100%}
 .skip{position:absolute;left:clamp(21.25px,5vw,76.5px);top:-68px;background:#D6FA4B;color:#0C0D0F;padding:8.5px 17px;border-radius:999px;text-decoration:none;z-index:10}
 .skip:focus{top:12.75px}
 #surface{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
@@ -42,67 +86,1029 @@ html{background:#0C0D0F;-webkit-text-size-adjust:100%}
 .hero-copy a,.hero-copy .button,.surface-note button{pointer-events:auto}
 .surface-note button{margin-left:12.75px;background:none;border:2px solid #3A3D46;border-radius:999px;color:#ECEEE4;font:inherit;padding:4.25px 13.6px;cursor:pointer}
 .surface-note button:hover{border-color:#ECEEE4}
+@supports (height:100dvh){
+.hs-scroller,.pv-scroller,.hs-view,.d2-layer,.hw-view{height:100dvh !important}
+.d2-layer{margin-bottom:-100dvh !important}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<div class="page inner" style="background: #0C0D0F; color: #ECEEE4; font: 17px/1.6 system-ui, -apple-system, 'Apple SD Gothic Neo', 'Segoe UI', 'Malgun Gothic', sans-serif; -webkit-text-size-adjust: 100%;">
-<header class="top" style="display: flex; align-items: center; justify-content: space-between; gap: 17px; padding: 18.7px clamp(21.25px, 5vw, 76.5px); position: relative; z-index: 3;">
-  <a class="brand" href="../" style="color: inherit; text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em; display: inline-flex; align-items: center; gap: 10.2px; font: 800 19.55px/1 ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; letter-spacing: -0.01em; text-decoration: none;"><img src="../assets/icon.svg" alt="" width="28" height="28" style="border-radius: 7px; display: block;">StrokePad</a>
-  <nav style="display: flex; gap: clamp(15.3px, 3vw, 29.75px); font-size: 15.98px;">
-    <a href="../support/" aria-current="page" style="text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration: none; white-space: nowrap; color: #ECEEE4;">Support</a>
-    <a href="../privacy/" style="text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration: none; color: #A3A796; white-space: nowrap;">Privacy</a>
-  </nav>
+<div class="pv-scroller" tabindex="0" style="position: relative; height: 100vh; overflow-x: hidden; overflow-y: auto; background: #000000; overscroll-behavior: contain; outline: none;">
+<div class="pv-layer" aria-hidden="true" style="position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; overflow: hidden;">
+<canvas id="dot-grid" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"></canvas>
+<canvas id="dot-field" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y;"></canvas>
+</div>
+<header class="pv-top">
+<a class="pv-brand" href="../">StrokePad</a>
+<nav aria-label="Pages"><a href="../support/" aria-current="page">Support</a><a href="../privacy/">Privacy</a></nav>
 </header>
-<main id="content">
-<article class="doc" style="padding: clamp(34px, 6vw, 76.5px) clamp(21.25px, 5vw, 76.5px) 17px; max-width: calc(578px + 2 * clamp(21.25px, 5vw, 76.5px) + 102px);">
-<h1 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; margin: 0; text-wrap: balance; font-size: clamp(37.4px, 5vw, 57.8px); margin-bottom: 29.75px;">Support</h1>
-
-<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">Set up</h2>
-<p style="margin: 0 0 1em; max-width: 646px;">Install StrokePad on the iPad from the App Store, and StrokePad Helper on your Mac or PC from this site.</p>
-<h3 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; font-size: 18.7px; margin: 27.2px 0 8.5px;">On a Mac</h3>
-<p style="margin: 0 0 1em; max-width: 646px;">Open StrokePad Helper. macOS asks for the Accessibility permission. Turn the helper on in System Settings &gt; Privacy &amp; Security &gt; Accessibility. Without it the helper cannot pass pen and key input to other apps.</p>
-<h3 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; font-size: 18.7px; margin: 27.2px 0 8.5px;">On a PC</h3>
-<p style="margin: 0 0 1em; max-width: 646px;">Run StrokePad-Helper-Setup.exe. Windows may say that it protected your PC, because the helper is new and not many people have downloaded it yet. Choose More info, then Run anyway. The helper installs for your account only and needs no administrator rights. Once it is open, its icon sits next to the clock. Windows may tuck it behind the small arrow there.</p>
-<p style="margin: 0 0 1em; max-width: 646px;">To connect with a USB cable, the PC also needs Apple's device software. Install <a href="https://support.apple.com/118290" style="color: inherit; text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em;">Apple Devices or iTunes</a>. Wi-Fi works without it.</p></section>
-<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">Connecting</h2>
-<p style="margin: 0 0 1em; max-width: 646px;">Open StrokePad Helper on your Mac or PC and StrokePad on the iPad, then connect them in one of two ways. A cable has the shortest delay. Use Wi-Fi when moving freely matters more.</p>
-<h3 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; font-size: 18.7px; margin: 27.2px 0 8.5px;">With a USB cable</h3>
-<p style="margin: 0 0 1em; max-width: 646px;">Plug the iPad into the computer. If the iPad asks whether to trust this computer, tap Trust. The iPad shows the computer's name once they are connected.</p>
-<h3 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; font-size: 18.7px; margin: 27.2px 0 8.5px;">Over Wi-Fi</h3>
-<p style="margin: 0 0 1em; max-width: 646px;">Both devices must be on the same Wi-Fi network. The first time, the iPad asks to find devices on the local network, and so does a Mac; allow it.</p>
-<p style="margin: 0 0 1em; max-width: 646px;">A computer that has connected by cable once is paired and needs nothing more. Otherwise type the pairing code from the iPad's waiting screen into StrokePad Helper.</p></section>
-<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">If the iPad keeps waiting for your Mac or PC</h2>
-<ul style="max-width: 646px; padding-left: 20.4px; margin: 0 0 1em;">
-<li style="margin-bottom: 0.55em;">Check that StrokePad Helper is open. On a Mac its pencil icon sits in the menu bar. On a PC its icon sits next to the clock, sometimes behind the small arrow there.</li>
-<li style="margin-bottom: 0.55em;">Unplug the cable and plug it in again, and unlock the iPad.</li>
-<li style="margin-bottom: 0.55em;">On a PC, a cable only works once Apple Devices or iTunes is installed. StrokePad Helper says so when it is missing.</li>
-<li style="margin-bottom: 0.55em;">Over Wi-Fi, check that both devices are on the same network and that Local Network is on for StrokePad in the iPad's Settings &gt; Privacy &amp; Security.</li>
-<li style="margin-bottom: 0.55em;">Some networks, such as guest or office Wi-Fi, stop devices from seeing each other. Use a cable there.</li>
+<main class="pv-main" id="content">
+<div class="pv-col">
+<div class="pv-head">
+<h1>Support</h1>
+</div>
+<section class="pv-sec"><h2>Set up</h2>
+<p>Install StrokePad on the iPad from the App Store, and StrokePad Helper on your Mac or PC from this site.</p>
+<h3>On a Mac</h3>
+<p>Open StrokePad Helper. macOS asks for the Accessibility permission. Turn the helper on in System Settings &gt; Privacy &amp; Security &gt; Accessibility. Without it the helper cannot pass pen and key input to other apps.</p>
+<h3>On a PC</h3>
+<p>Run StrokePad-Helper-Setup.exe. Windows may say that it protected your PC, because the helper is new and not many people have downloaded it yet. Choose More info, then Run anyway. The helper installs for your account only and needs no administrator rights. Once it is open, its icon sits next to the clock. Windows may tuck it behind the small arrow there.</p>
+<p>To connect with a USB cable, the PC also needs Apple's device software. Install <a href="https://support.apple.com/118290">Apple Devices or iTunes</a>. Wi-Fi works without it.</p></section>
+<section class="pv-sec"><h2>Connecting</h2>
+<p>Open StrokePad Helper on your Mac or PC and StrokePad on the iPad, then connect them in one of two ways. A cable has the shortest delay. Use Wi-Fi when moving freely matters more.</p>
+<h3>With a USB cable</h3>
+<p>Plug the iPad into the computer. If the iPad asks whether to trust this computer, tap Trust. The iPad shows the computer's name once they are connected.</p>
+<h3>Over Wi-Fi</h3>
+<p>Both devices must be on the same Wi-Fi network. The first time, the iPad asks to find devices on the local network, and so does a Mac; allow it.</p>
+<p>A computer that has connected by cable once is paired and needs nothing more. Otherwise type the pairing code from the iPad's waiting screen into StrokePad Helper.</p></section>
+<section class="pv-sec"><h2>If the iPad keeps waiting for your Mac or PC</h2>
+<ul>
+<li>Check that StrokePad Helper is open. On a Mac its pencil icon sits in the menu bar. On a PC its icon sits next to the clock, sometimes behind the small arrow there.</li>
+<li>Unplug the cable and plug it in again, and unlock the iPad.</li>
+<li>On a PC, a cable only works once Apple Devices or iTunes is installed. StrokePad Helper says so when it is missing.</li>
+<li>Over Wi-Fi, check that both devices are on the same network and that Local Network is on for StrokePad in the iPad's Settings &gt; Privacy &amp; Security.</li>
+<li>Some networks, such as guest or office Wi-Fi, stop devices from seeing each other. Use a cable there.</li>
 </ul></section>
-<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">If an app ignores pressure</h2>
-<p style="margin: 0 0 1em; max-width: 646px;">In StrokePad Helper, open the test canvas and draw. If the line changes width there, the pressure is reaching the computer, and the setting to check is in your app: its tablet or pen pressure option for the brush.</p>
-<p style="margin: 0 0 1em; max-width: 646px;">On a PC, StrokePad Helper sends pen input as Windows Ink. If your app has a tablet setting, choose Windows Ink there; some apps call it Stylus. Apps that only support WinTab receive no pressure. An app that runs as administrator receives pen input only when StrokePad Helper runs as administrator too.</p>
-<p style="margin: 0 0 1em; max-width: 646px;">If the line does not change width in the test canvas, write to us with the name and version of the app. On a Mac, first try the options under Compatibility experiments in the helper.</p></section>
-<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">If your iPad has no hover</h2>
-<p style="margin: 0 0 1em; max-width: 646px;">Hover depends on the iPad, not the pencil. On an iPad without it, rest the pencil lightly and move it to move the cursor, then press a little harder to draw. The force where drawing starts is set in StrokePad Helper under Pencils that can't hover.</p>
-<p style="margin: 0 0 1em; max-width: 646px;">Apple Pencil (USB-C) has no pressure sensing. Hold the Move key on the iPad while the pencil touches to move the cursor without drawing.</p></section>
-<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">Keys and pencil shortcuts</h2>
-<p style="margin: 0 0 1em; max-width: 646px;">The keys along the edge of the iPad press undo, redo and the brush size keys ([ and ]) on the computer. Shift, Control and the other modifier keys stay on the computer's keyboard and work while you draw. Hide the iPad's keys or move them to the other side in the iPad app's settings.</p>
-<p style="margin: 0 0 1em; max-width: 646px;">Shortcuts for the pencil's double tap and squeeze are chosen in StrokePad Helper under Pencil gestures. They do nothing if the gesture is turned off in the iPad's Settings &gt; Apple Pencil.</p></section>
-<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">Language</h2>
-<p style="margin: 0 0 1em; max-width: 646px;">Both apps are in English and Korean and follow the language of the device. To choose another one for StrokePad alone, use the per-app language setting of iPadOS or macOS. On a PC, choose the language in StrokePad Helper under General.</p></section>
-<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">Removing StrokePad</h2>
-<p style="margin: 0 0 1em; max-width: 646px;">On a Mac, quit StrokePad Helper from its menu bar icon and move it from Applications to the Trash. You can also remove it from the Accessibility list in System Settings. On a PC, remove StrokePad Helper in Settings &gt; Apps &gt; Installed apps. Delete the iPad app the usual way.</p></section>
-<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">Refunds</h2>
-<p style="margin: 0 0 1em; max-width: 646px;">Purchases are made through Apple, so refunds are too. Ask at reportaproblem.apple.com.</p></section>
-<section><h2 style="font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; font-size: 22.1px; margin: 46.75px 0 13.6px;">Write to us</h2><p style="margin: 0 0 1em; max-width: 646px;">Tell us what happens, which iPad, Apple Pencil and Mac or PC you use, and which app you draw in.</p><p style="margin: 0 0 1em; max-width: 646px;"><a class="button" href="mailto:support@strokepad.com" style="text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em; display: inline-block; background: #D6FA4B; color: #0C0D0F; font: 700 17px/1.2 ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; padding: 14.45px 23.8px; border-radius: 999px; border: 2px solid #D6FA4B; text-decoration: none; margin-top: 6.8px;">support@strokepad.com</a></p></section>
-</article>
+<section class="pv-sec"><h2>If an app ignores pressure</h2>
+<p>In StrokePad Helper, open the test canvas and draw. If the line changes width there, the pressure is reaching the computer, and the setting to check is in your app: its tablet or pen pressure option for the brush.</p>
+<p>On a PC, StrokePad Helper sends pen input as Windows Ink. If your app has a tablet setting, choose Windows Ink there; some apps call it Stylus. Apps that only support WinTab receive no pressure. An app that runs as administrator receives pen input only when StrokePad Helper runs as administrator too.</p>
+<p>If the line does not change width in the test canvas, write to us with the name and version of the app. On a Mac, first try the options under Compatibility experiments in the helper.</p></section>
+<section class="pv-sec"><h2>If your iPad has no hover</h2>
+<p>Hover depends on the iPad, not the pencil. On an iPad without it, rest the pencil lightly and move it to move the cursor, then press a little harder to draw. The force where drawing starts is set in StrokePad Helper under Pencils that can't hover.</p>
+<p>Apple Pencil (USB-C) has no pressure sensing. Hold the Move key on the iPad while the pencil touches to move the cursor without drawing.</p></section>
+<section class="pv-sec"><h2>Keys and pencil shortcuts</h2>
+<p>The keys along the edge of the iPad press undo, redo and the brush size keys ([ and ]) on the computer. Shift, Control and the other modifier keys stay on the computer's keyboard and work while you draw. Hide the iPad's keys or move them to the other side in the iPad app's settings.</p>
+<p>Shortcuts for the pencil's double tap and squeeze are chosen in StrokePad Helper under Pencil gestures. They do nothing if the gesture is turned off in the iPad's Settings &gt; Apple Pencil.</p></section>
+<section class="pv-sec"><h2>Language</h2>
+<p>Both apps are in English and Korean and follow the language of the device. To choose another one for StrokePad alone, use the per-app language setting of iPadOS or macOS. On a PC, choose the language in StrokePad Helper under General.</p></section>
+<section class="pv-sec"><h2>Removing StrokePad</h2>
+<p>On a Mac, quit StrokePad Helper from its menu bar icon and move it from Applications to the Trash. You can also remove it from the Accessibility list in System Settings. On a PC, remove StrokePad Helper in Settings &gt; Apps &gt; Installed apps. Delete the iPad app the usual way.</p></section>
+<section class="pv-sec"><h2>Refunds</h2>
+<p>Purchases are made through Apple, so refunds are too. Ask at reportaproblem.apple.com.</p></section>
+<section class="pv-sec"><h2>Write to us</h2><p>Tell us what happens, which iPad, Apple Pencil and Mac or PC you use, and which app you draw in.</p><p><a class="button" href="mailto:support@strokepad.com">support@strokepad.com</a></p></section>
+</div>
 </main>
-<footer class="bottom" style="padding: 51px clamp(21.25px, 5vw, 76.5px) 59.5px; color: #A3A796; font-size: 14.96px;">
-  <p style="margin: 0 0 1em; max-width: 782px;">Questions and problems: <a href="mailto:support@strokepad.com" style="color: inherit; text-decoration-color: #3A3D46; text-decoration-thickness: 2px; text-underline-offset: 0.2em;">support@strokepad.com</a></p>
-  <p class="marks" style="margin: 0 0 1em; max-width: 782px; font-size: 13.6px; margin-top: 21.25px;">iPad, Apple Pencil, Mac, macOS, iPadOS and App Store are trademarks of Apple Inc. Windows is a trademark of the Microsoft group of companies. StrokePad is not affiliated with Apple or Microsoft.</p>
+<footer class="ft-room" id="site-footer" style="position: relative; z-index: 1; padding-top: clamp(72px, 12vh, 140px); overflow: hidden;">
+<div class="ft-cols">
+<nav class="ft-col" aria-label="Download"><h3>Download</h3><ul><li><a href="https://apps.apple.com/app/id6844602459">StrokePad for iPad</a></li><li><a href="https://github.com/donghyo06/strokepad/releases/latest/download/StrokePad-Helper.dmg">Helper for Mac</a></li><li><a href="https://github.com/donghyo06/strokepad/releases/latest/download/StrokePad-Helper-Setup.exe">Helper for Windows</a></li></ul></nav><nav class="ft-col" aria-label="Learn"><h3>Learn</h3><ul><li><a href="../#how-it-works" data-go="how">How it works</a></li><li><a href="../#works-with" data-go="apps">Works with</a></li></ul></nav><nav class="ft-col" aria-label="Support"><h3>Support</h3><ul><li><a href="../support/" aria-current="page">Setup and help</a></li><li><a href="mailto:support@strokepad.com">Contact us</a></li><li><a href="../privacy/">Privacy</a></li></ul></nav>
+</div>
+<div class="ft-legal">
+<p class="ft-copy">&copy; 2026 StrokePad<span aria-hidden="true">&middot;</span><a href="../privacy/">Privacy</a><span aria-hidden="true">&middot;</span><a href="../support/" aria-current="page">Support</a><span aria-hidden="true">&middot;</span><a href="mailto:support@strokepad.com">support@strokepad.com</a></p>
+<p class="ft-marks">iPad, Apple Pencil, Mac, macOS, iPadOS and App Store are trademarks of Apple Inc. Windows is a trademark of the Microsoft group of companies. Adobe, Photoshop, Illustrator and Substance are either registered trademarks or trademarks of Adobe in the United States and/or other countries. Blender is a registered trademark of the Blender Foundation. Other names are trademarks of their owners. StrokePad is not affiliated with or endorsed by them.</p>
+</div>
+<div class="ft-mark" aria-hidden="true"><span class="ft-word">StrokePad</span></div>
 </footer>
 </div>
+<script>
+class DCLogic { constructor(props) { this.props = props || {}; } }
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+componentDidMount() {
+var startDotField = function (canvas, grid, settings) {
+  "use strict";
+
+  var GAP = 25;
+  var DOT = 1;
+  var REST = "#404040";
+  var LIT = "#ECEEE4";
+  var RING = "#9A9A9A";
+  var INK_FADE = 1.5;
+  var TIP_FADE = 0.35;
+  var LINE_FADE = 0.55;
+  var RATE = 120;
+  var OPEN = 1.4;
+  var DRIFT = [[0.13, 0.17, 0.0, 1.7], [0.09, 0.11, 2.4, 4.1], [0.16, 0.07, 4.4, 0.6]];
+  var QUIET = 0.3;
+  var EDGE = 30;
+
+  var ctx = canvas.getContext("2d"), paper = grid && grid.getContext("2d");
+  if (!ctx || !paper) return function () {};
+  var calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  var root = canvas.parentNode;
+  var dpr = 0, W = 0, H = 0, cols = 0, rows = 0, ox = 0, oy = 0, count = 0, shape = "";
+  var ink, tip, light, pushX, pushY, active, dim, ring;
+  var mark = null, zones = [], frames = [], snaps = [], heroDue = true, cx = 0, cy = 0;
+  var edge = null, edgeKey = "", rank = null;
+  var sprite = {}, spriteColor = "";
+  var pens = [], waves = [], lines = [];
+  var hand = { x: 0, y: 0, over: false, seen: 0, down: false, id: -1, line: null, p: 0.5, t: 0 };
+  var clock = 0, opened = -1, nextPen = 0.5, raf = 0, last = 0, sized = false, visible = true, alive = true;
+
+  var between = function (a, b) { return a + Math.random() * (b - a); };
+  var smooth = function (a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  var turnTo = function (from, to) {
+    var d = to - from;
+    while (d > Math.PI) d -= 2 * Math.PI;
+    while (d < -Math.PI) d += 2 * Math.PI;
+    return d;
+  };
+
+  function options() {
+    var o = (settings && settings()) || {};
+    return {
+      lively: o.activity !== "Calm",
+      accent: /^#[0-9a-f]{6}$/i.test(o.accent || "") ? o.accent : "#D6FA4B",
+      line: o.inkLine !== false,
+      pens: o.pens !== false
+    };
+  }
+
+  function disc(color) {
+    var c = document.createElement("canvas");
+    c.width = c.height = 24;
+    var g = c.getContext("2d");
+    g.fillStyle = color;
+    g.beginPath();
+    g.arc(12, 12, 11, 0, Math.PI * 2);
+    g.fill();
+    return c;
+  }
+  function halo(color) {
+    var c = document.createElement("canvas");
+    c.width = c.height = 96;
+    var g = c.getContext("2d");
+    var rgb = [1, 3, 5].map(function (at) { return parseInt(color.substr(at, 2), 16); }).join(",");
+    var fill = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+    fill.addColorStop(0, "rgba(" + rgb + ",0.9)");
+    fill.addColorStop(0.3, "rgba(" + rgb + ",0.28)");
+    fill.addColorStop(1, "rgba(" + rgb + ",0)");
+    g.fillStyle = fill;
+    g.fillRect(0, 0, 96, 96);
+    return c;
+  }
+  function paints(accent) {
+    if (accent === spriteColor) return;
+    spriteColor = accent;
+    sprite.rest = sprite.rest || disc(REST);
+    sprite.ring = sprite.ring || disc(RING);
+    sprite.lit = sprite.lit || disc(LIT);
+    sprite.black = sprite.black || disc("#000000");
+    sprite.accent = disc(accent);
+    sprite.halo = halo(accent);
+    sprite.shine = sprite.shine || halo(LIT);
+  }
+
+  function spot(el, shifted) {
+    if (!el || el === root || !root.contains(el)) return null;
+    var box = el.getBoundingClientRect(), base = canvas.getBoundingClientRect();
+    var x = box.left - base.left, y = box.top - base.top;
+    for (var node = el; node && node !== root; node = node.parentElement) {
+      var css = getComputedStyle(node), m, v;
+      if (css.translate && css.translate !== "none") {
+        v = css.translate.split(" ");
+        x -= parseFloat(v[0]) || 0;
+        y -= parseFloat(v[1]) || 0;
+      }
+      if (css.transform && (m = /^matrix\(([^)]*)\)/.exec(css.transform))) {
+        v = m[1].split(",");
+        x -= parseFloat(v[4]) || 0;
+        y -= parseFloat(v[5]) || 0;
+      }
+      if (shifted && node.gridShift) {
+        x += node.gridShift.x;
+        y += node.gridShift.y;
+      }
+    }
+    return { x: x, y: y, w: box.width, h: box.height };
+  }
+  function measure(w, h) {
+    var anchor = root.querySelector("[data-grid-anchor]"), at = anchor && spot(anchor, true), head = anchor && spot(anchor.parentElement, true);
+    mark = at && head ? { x: head.x + head.w / 2, y: at.y, left: head.x, right: head.x + head.w, h: head.h } : null;
+    if (mark) {
+      ox = ((mark.x % GAP) + GAP) % GAP;
+      oy = ((mark.y % GAP) + GAP) % GAP;
+    } else {
+      ox = (w - (Math.max(1, Math.floor(w / GAP)) - 1) * GAP) / 2;
+      oy = (h - (Math.max(1, Math.floor(h / GAP)) - 1) * GAP) / 2;
+    }
+    var half = function (v) { return v - GAP * Math.round(v / GAP); };
+    snaps = [];
+    Array.prototype.forEach.call(root.querySelectorAll("[data-grid-snap]"), function (el) {
+      el.gridShift = null;
+      var box = spot(el, true);
+      if (!box) return;
+      el.gridShift = { x: half(ox + GAP / 2 - box.x), y: half(oy + GAP / 2 - box.y) };
+      el.gridShift.css = "translate(" + el.gridShift.x.toFixed(2) + "px, " + el.gridShift.y.toFixed(2) + "px)";
+      snaps.push(el);
+    });
+    shift();
+    var before = frames;
+    frames = [];
+    var on = function (el) { return !(el.closest && el.closest("[data-grid-off]")); };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-grid-frame]"), function (el) {
+      if (!on(el)) return;
+      var box = spot(el, true), old = before.filter(function (f) { return f.el === el; })[0];
+      if (box && box.w && box.h) frames.push({ el: el, l: box.x, t: box.y, r: box.x + box.w, b: box.y + box.h, h: old ? old.h : 0, ring: el.getAttribute("data-grid-frame") === "ring" });
+    });
+    zones = [];
+    Array.prototype.forEach.call(root.querySelectorAll("[data-grid-quiet]"), function (el) {
+      if (!on(el)) return;
+      var box = spot(el, true);
+      if (box && box.w && box.h) zones.push({ l: box.x - 4, t: box.y - 4, r: box.x + box.w + 4, b: box.y + box.h + 4 });
+    });
+  }
+  function shift() {
+    for (var k = 0; k < snaps.length; k++) {
+      var el = snaps[k];
+      if (el.gridShift && el.style.transform !== el.gridShift.css) el.style.transform = el.gridShift.css;
+    }
+  }
+
+  function dimAt(x, y) {
+    var q = 1;
+    for (var k = 0; k < zones.length; k++) {
+      var z = zones[k], dx = Math.max(z.l - x, 0, x - z.r), dy = Math.max(z.t - y, 0, y - z.b);
+      var v = QUIET + (1 - QUIET) * smooth(0, EDGE, Math.sqrt(dx * dx + dy * dy));
+      if (v < q) q = v;
+    }
+    return q;
+  }
+
+  function edgeAt(y) {
+    if (!edge) return 1;
+    var t = (y - edge.top) / edge.depth;
+    return t <= 0 ? 0 : t >= 1 ? 1 : Math.pow(t, 1.35);
+  }
+  function edgeDot(i, y) {
+    if (!edge) return 1;
+    return Math.min(1, Math.max(0, (edgeAt(y) - rank[i]) / 0.1));
+  }
+
+  function paintPaper() {
+    ring.fill(0);
+    frames.forEach(function (f) {
+      if (!f.ring) return;
+      var c0 = Math.max(0, Math.ceil((f.l - 20 - ox) / GAP)), c1 = Math.min(cols - 1, Math.floor((f.r + 20 - ox) / GAP));
+      var r0 = Math.max(0, Math.ceil((f.t - 20 - oy) / GAP)), r1 = Math.min(rows - 1, Math.floor((f.b + 20 - oy) / GAP));
+      for (var r = r0; r <= r1; r++) {
+        for (var c = c0; c <= c1; c++) {
+          var d = outside(f, ox + c * GAP, oy + r * GAP);
+          if (d > 0 && d < 19) ring[r * cols + c] = 1;
+        }
+      }
+    });
+    paper.setTransform(1, 0, 0, 1, 0, 0);
+    paper.clearRect(0, 0, grid.width, grid.height);
+    paper.fillStyle = REST;
+    paper.beginPath();
+    var i, row, col, x, y;
+    for (row = 0; row < rows; row++) {
+      for (col = 0; col < cols; col++) {
+        x = ox + col * GAP;
+        y = oy + row * GAP;
+        i = row * cols + col;
+        dim[i] = dimAt(x, y) * edgeDot(i, y);
+        if (dim[i] < 1 || ring[i]) continue;
+        paper.moveTo((x + DOT) * dpr, y * dpr);
+        paper.arc(x * dpr, y * dpr, DOT * dpr, 0, Math.PI * 2);
+      }
+    }
+    paper.fill();
+    for (i = 0; i < count; i++) {
+      if ((dim[i] >= 1 || dim[i] <= 0) && !ring[i]) continue;
+      paper.fillStyle = ring[i] ? RING : REST;
+      paper.globalAlpha = dim[i];
+      paper.beginPath();
+      paper.arc((ox + (i % cols) * GAP) * dpr, (oy + Math.floor(i / cols) * GAP) * dpr, DOT * dpr, 0, Math.PI * 2);
+      paper.fill();
+    }
+    paper.globalAlpha = 1;
+    paper.fillStyle = REST;
+  }
+
+  function layout() {
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    var d = Math.min(2, window.devicePixelRatio || 1);
+    if (!w || !h) return false;
+    measure(w, h);
+    var base = [w, h, d, mark ? [mark.x, mark.y, mark.left, mark.right].join(" ") : ""].join("|");
+    var now = base + "|" + zones.concat(frames).map(function (z) { return [z.l, z.t, z.r, z.b].join(" "); }).join(",");
+    if (now === shape) return true;
+    var same = count && shape.split("|").slice(0, 4).join("|") === base;
+    shape = now;
+    if (same) { paintPaper(); return true; }
+    W = w; H = h; dpr = d;
+    canvas.width = grid.width = Math.round(W * dpr);
+    canvas.height = grid.height = Math.round(H * dpr);
+    cols = Math.max(1, Math.floor((W - ox) / GAP) + 1);
+    rows = Math.max(1, Math.floor((H - oy) / GAP) + 1);
+    cx = mark ? mark.x : W / 2;
+    cy = mark ? mark.y : H / 2;
+    count = cols * rows;
+    dim = new Float32Array(count);
+    ink = new Float32Array(count);
+    tip = new Float32Array(count);
+    light = new Float32Array(count);
+    pushX = new Float32Array(count);
+    pushY = new Float32Array(count);
+    active = new Int32Array(count);
+    ring = new Uint8Array(count);
+    rank = new Float32Array(count);
+    for (var k = 0; k < count; k++) {
+      var hsh = Math.sin((k % cols) * 12.9898 + Math.floor(k / cols) * 78.233) * 43758.5453;
+      rank[k] = 0.9 * (hsh - Math.floor(hsh));
+    }
+    paintPaper();
+    if (pens.some(function (pen) { return pen.hero; })) heroDue = true;
+    pens.length = 0;
+    waves.length = 0;
+    lines.length = 0;
+    hand.line = null;
+    if (opened < 0) {
+      opened = clock;
+      if (!calm) {
+        wave(cx, cy, Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 60, 0.6, OPEN);
+        grid.style.opacity = "0";
+      }
+    }
+    return true;
+  }
+
+  function near(x, y, reach, visit) {
+    var c0 = Math.max(0, Math.ceil((x - reach - ox) / GAP)), c1 = Math.min(cols - 1, Math.floor((x + reach - ox) / GAP));
+    var r0 = Math.max(0, Math.ceil((y - reach - oy) / GAP)), r1 = Math.min(rows - 1, Math.floor((y + reach - oy) / GAP));
+    for (var row = r0; row <= r1; row++) {
+      var dy = oy + row * GAP - y;
+      for (var col = c0; col <= c1; col++) {
+        var dx = ox + col * GAP - x, dd = dx * dx + dy * dy;
+        if (dd < reach * reach) visit(row * cols + col, Math.sqrt(dd), dx, dy);
+      }
+    }
+  }
+
+  function stamp(x, y, p, full) {
+    var reach = 14 + 18 * p;
+    near(x, y, reach, function (i, d) {
+      var k = 1 - d / reach;
+      k = k * k * (3 - 2 * k) * (full ? 1 : dim[i]);
+      var v = k * (0.3 + 0.8 * p);
+      if (v > ink[i]) ink[i] = v;
+      v = k * (0.35 + 0.65 * p);
+      if (v > tip[i]) tip[i] = v;
+    });
+  }
+  function stroke(ax, ay, bx, by, pa, pb, full) {
+    var n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 6));
+    for (var s = 1; s <= n; s++) {
+      var t = s / n;
+      stamp(ax + (bx - ax) * t, ay + (by - ay) * t, pa + (pb - pa) * t, full);
+    }
+  }
+
+  function hover(x, y, reach, bright, bulge) {
+    near(x, y, reach, function (i, d, dx, dy) {
+      var k = 1 - d / reach;
+      k *= k;
+      light[i] += bright * k * dim[i];
+      pushX[i] += dx * bulge * k;
+      pushY[i] += dy * bulge * k;
+    });
+  }
+
+  function outside(f, x, y) {
+    var dx = Math.max(f.l - x, 0, x - f.r), dy = Math.max(f.t - y, 0, y - f.b);
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  function outline(f, k) {
+    var c0 = Math.max(0, Math.ceil((f.l - 45 - ox) / GAP)), c1 = Math.min(cols - 1, Math.floor((f.r + 45 - ox) / GAP));
+    var r0 = Math.max(0, Math.ceil((f.t - 45 - oy) / GAP)), r1 = Math.min(rows - 1, Math.floor((f.b + 45 - oy) / GAP));
+    for (var row = r0; row <= r1; row++) {
+      var y = oy + row * GAP, dy = Math.max(f.t - y, 0, y - f.b);
+      for (var col = c0; col <= c1; col++) {
+        var x = ox + col * GAP, dx = Math.max(f.l - x, 0, x - f.r);
+        if (!dx && !dy) continue;
+        var d = Math.sqrt(dx * dx + dy * dy), i = row * cols + col;
+        light[i] += k * (d < 19 ? 0.75 : d < 42 ? 0.16 : 0) * dim[i];
+      }
+    }
+  }
+
+  function wave(x, y, size, strength, life) {
+    waves.push({ x: x, y: y, size: size, strength: strength, life: life, age: 0 });
+  }
+  function ripple(w) {
+    var u = w.age / w.life;
+    var r = w.size * (1 - Math.pow(1 - u, 3)), amp = w.strength * Math.pow(1 - u, 1.5), width = 18 + 16 * u;
+    near(w.x, w.y, r + width * 2.5, function (i, d, dx, dy) {
+      var q = (d - r) / width, k = amp * Math.exp(-q * q);
+      light[i] += k * dim[i];
+      if (d > 0.01) {
+        pushX[i] += dx / d * k * 3.5;
+        pushY[i] += dy / d * k * 3.5;
+      }
+    });
+  }
+
+  function plan() {
+    var view = canvas.getBoundingClientRect(), vt = Math.max(0, -view.top), vb = Math.min(H, (window.innerHeight || H) - view.top);
+    var m = Math.min(W, H, vb - vt > 0 ? vb - vt : H), pad = Math.max(36, m * 0.12), x, y, tries = 0;
+    var y0 = pad, y1 = H - pad, tx = cx, ty = cy;
+    if (vb - vt > 4 * pad && vb - vt < H - 1) {
+      y0 = Math.max(y0, vt + pad);
+      y1 = Math.min(y1, vb - pad);
+      if (ty < vt || ty > vb) { tx = W / 2; ty = (vt + vb) / 2; }
+    }
+    var blocked = zones.concat(frames), best = null, room = -1;
+    var crowded = function (pen) { return Math.hypot(pen.x - x, pen.y - y) < m * 0.3; };
+    var covered = function (z) { return x > z.l - 70 && x < z.r + 70 && y > z.t - 70 && y < z.b + 70; };
+    var clear = function () {
+      return blocked.reduce(function (most, z) {
+        return Math.min(most, Math.hypot(Math.max(z.l - x, 0, x - z.r), Math.max(z.t - y, 0, y - z.b)));
+      }, 1e9);
+    };
+    for (;;) {
+      x = between(pad, W - pad);
+      y = between(y0, y1);
+      tries++;
+      if (!pens.some(crowded) && !blocked.some(covered)) break;
+      var r = clear() - (pens.some(crowded) ? 40 : 0);
+      if (r > room) { room = r; best = { x: x, y: y }; }
+      if (tries >= 24) { x = best.x; y = best.y; break; }
+    }
+    var around = blocked.length ? (Math.random() < 0.5 ? -1 : 1) * Math.PI / 2 : 0;
+    var heading = Math.atan2(ty - y, tx - x) + around + between(-1.1, 1.1), start = heading;
+    var speed = Math.min(780, Math.max(300, m * 0.8)), weight = between(0.55, 1);
+    var f1 = between(2, 4.5), f2 = between(6, 10), g1 = between(0, 6.3), g2 = between(0, 6.3);
+    var a1 = between(1.4, 3.4) * (Math.random() < 0.5 ? -1 : 1), a2 = between(0.4, 1.4);
+    var kind = Math.random(), duration, pace, bend, press;
+    var taper = function (u) { return smooth(0, 0.12, u) * (1 - smooth(0.7, 1, u)); };
+    if (kind < 0.5) {
+      duration = between(0.9, 2);
+      pace = function (u) { return speed * (0.2 + 0.8 * Math.pow(Math.sin(Math.PI * u), 0.7)); };
+      bend = function (u, t) { return a1 * Math.sin(f1 * t + g1) + a2 * Math.sin(f2 * t + g2); };
+      press = function (u, t) { return weight * taper(u) * (0.82 + 0.18 * Math.sin(9 * t + g1)); };
+    } else if (kind < 0.75) {
+      var way = Math.random() < 0.5 ? -1 : 1;
+      duration = between(1.2, 2);
+      pace = function (u) { return speed * 0.75 * (0.3 + 0.7 * Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.1)), 0.6)); };
+      bend = function (u, t) { return way * (2.6 + 4.2 * u) + 0.6 * Math.sin(f2 * t + g2); };
+      press = function (u, t) { return weight * taper(u) * (0.82 + 0.18 * Math.sin(7 * t + g2)); };
+    } else {
+      var passes = Math.round(between(4, 7)), leg = between(0.2, 0.3), swing = 0.07, side = Math.random() < 0.5 ? -1 : 1;
+      duration = passes * (leg + swing);
+      pace = function (u, t) {
+        var q = t % (leg + swing);
+        return speed * (q < leg ? 0.35 + 0.65 * Math.sin(Math.PI * q / leg) : 0.3);
+      };
+      bend = function (u, t) {
+        var q = t % (leg + swing), n = Math.floor(t / (leg + swing));
+        return q < leg ? 0 : side * (n % 2 ? -1 : 1) * 2.85 / swing;
+      };
+      press = function (u, t) {
+        var q = t % (leg + swing);
+        return weight * smooth(0, 0.08, u) * (1 - smooth(0.85, 1, u)) * (q < leg ? 0.55 + 0.45 * Math.sin(Math.PI * q / leg) : 0.5);
+      };
+    }
+    var pts = [{ x: x, y: y, p: 0 }], steps = Math.round(duration * RATE), dt = 1 / RATE;
+    for (var s = 1; s <= steps; s++) {
+      var t = s * dt, u = t / duration, k = bend(u, t);
+      var edge = Math.min(x, W - x, y, H - y) - pad * 0.5;
+      if (edge < pad) k += turnTo(heading, Math.atan2(H / 2 - y, W / 2 - x)) * 5 * (1 - Math.max(0, edge) / pad);
+      heading += k * dt;
+      var v = pace(u, t);
+      x += Math.cos(heading) * v * dt;
+      y += Math.sin(heading) * v * dt;
+      pts.push({ x: x, y: y, p: Math.max(0, press(u, t)) });
+    }
+    return pen(pts, start + between(-0.6, 0.6), false);
+  }
+  function pen(pts, from, hero) {
+    return {
+      pts: pts, at: 0, phase: 0, age: 0, h: 1, show: 0, p: 0, line: null, hero: hero,
+      fromX: pts[0].x - Math.cos(from) * 38, fromY: pts[0].y - Math.sin(from) * 38,
+      x: pts[0].x, y: pts[0].y, vx: 0, vy: 0
+    };
+  }
+
+  function flourish(m, hero) {
+    var mark = m;
+    var span = mark.right - mark.left, left = mark.left + span * 0.04, right = mark.right - span * 0.02;
+    var below = mark.y + mark.h * 0.35, pts = [], steps = Math.round(0.75 * RATE);
+    for (var s = 0; s <= steps; s++) {
+      var u = s / steps, e = u - Math.sin(2 * Math.PI * u) / (2 * Math.PI);
+      pts.push({
+        x: left + (right - left) * e,
+        y: below - mark.h * 0.07 * Math.sin(Math.PI * u) - mark.h * 0.16 * smooth(0.8, 1, u),
+        p: 0.95 * smooth(0, 0.14, u) * (1 - 0.7 * smooth(0.5, 1, u))
+      });
+    }
+    return pen(pts, -0.5, hero);
+  }
+
+  function movePen(pen, dt) {
+    var first = pen.pts[0], u;
+    pen.age += dt;
+    if (pen.phase === 0) {
+      u = Math.min(1, pen.age / 0.55);
+      var e = 1 - (1 - u) * (1 - u);
+      pen.x = pen.fromX + (first.x - pen.fromX) * e;
+      pen.y = pen.fromY + (first.y - pen.fromY) * e;
+      pen.h = 1 - u * u;
+      pen.show = smooth(0, 0.6, u);
+      hover(pen.x, pen.y, 50 + 60 * pen.h, 0.3 * (1 - 0.6 * pen.h) * pen.show, 0.16 * (1 - pen.h) * pen.show);
+      if (u >= 1) {
+        pen.phase = 1;
+        pen.age = 0;
+        pen.line = { pts: [{ x: first.x, y: first.y, p: 0, t: clock }], hero: pen.hero };
+        lines.push(pen.line);
+        wave(first.x, first.y, between(110, 170), 0.45, 1.1);
+      }
+    } else if (pen.phase === 1) {
+      var end = pen.pts.length - 1, to = Math.min(end, pen.at + dt * RATE);
+      for (var j = Math.floor(pen.at); j < Math.floor(to); j++) {
+        var a = pen.pts[j], b = pen.pts[j + 1];
+        stroke(a.x, a.y, b.x, b.y, a.p, b.p, pen.hero);
+        pen.line.pts.push({ x: b.x, y: b.y, p: b.p, t: clock });
+      }
+      pen.at = to;
+      var here = pen.pts[Math.floor(to)];
+      pen.x = here.x;
+      pen.y = here.y;
+      pen.p = here.p;
+      hover(pen.x, pen.y, 56, 0.1, 0.14);
+      if (to >= end) {
+        var before = pen.pts[Math.max(0, end - 6)], len = Math.hypot(here.x - before.x, here.y - before.y) || 1;
+        pen.vx = (here.x - before.x) / len;
+        pen.vy = (here.y - before.y) / len;
+        pen.fromX = here.x;
+        pen.fromY = here.y;
+        pen.phase = 2;
+        pen.age = 0;
+      }
+    } else {
+      u = Math.min(1, pen.age / 0.5);
+      var go = 1 - (1 - u) * (1 - u);
+      pen.x = pen.fromX + pen.vx * 34 * go;
+      pen.y = pen.fromY + pen.vy * 34 * go;
+      pen.h = Math.sqrt(u);
+      pen.show = 1 - smooth(0.2, 1, u);
+      hover(pen.x, pen.y, 50 + 60 * pen.h, 0.3 * (1 - 0.6 * pen.h) * pen.show, 0.16 * (1 - pen.h) * pen.show);
+      if (u >= 1) pen.phase = 3;
+    }
+  }
+
+  function step(dt, o) {
+    var i, inkLeft = Math.exp(-dt / INK_FADE), tipLeft = Math.exp(-dt / TIP_FADE);
+    for (i = 0; i < count; i++) {
+      ink[i] *= inkLeft;
+      tip[i] *= tipLeft;
+    }
+    light.fill(0);
+    pushX.fill(0);
+    pushY.fill(0);
+
+    if (!calm) {
+      var spread = Math.hypot(W, H) * 0.2;
+      for (i = 0; i < DRIFT.length; i++) {
+        var d = DRIFT[i];
+        hover(W * (0.5 + 0.42 * Math.sin(clock * d[0] + d[2])), H * (0.5 + 0.4 * Math.sin(clock * d[1] + d[3])), spread, 0.24, 0);
+      }
+    }
+
+    var focus = document.activeElement, keyed = false, framed = 0;
+    try { keyed = !!(focus && focus.matches(":focus-visible")); } catch (ignored) {}
+    frames.forEach(function (f) {
+      if (!f.ring) return;
+      var on = (hand.over && !hand.down && hand.x >= f.l && hand.x <= f.r && hand.y >= f.t && hand.y <= f.b) ||
+        (keyed && f.el.contains(focus));
+      f.h += ((on ? 1 : 0) - f.h) * Math.min(1, dt * (on ? 12 : 6));
+      if (f.h > 0.01) outline(f, f.h);
+      framed = Math.max(framed, f.h);
+    });
+
+    hand.seen += ((hand.over ? 1 : 0) - hand.seen) * Math.min(1, dt * 7);
+    var seen = hand.seen * (1 - 0.85 * framed);
+    if (seen > 0.01) hover(hand.x, hand.y, 130, 0.55 * seen, (hand.down ? 0.1 : 0.22) * seen);
+
+    if (!o.pens) heroDue = false;
+    if (!calm && heroDue && mark && clock - opened > OPEN * 0.55) {
+      heroDue = false;
+      pens.push(flourish(mark, true));
+      nextPen = Math.max(nextPen, 2.6);
+    }
+    if (!calm && o.pens && !(heroDue && mark)) {
+      nextPen -= dt;
+      var most = o.lively ? (W > 1100 ? 3 : 2) : 1;
+      if (nextPen <= 0) {
+        if (pens.length < most) {
+          pens.push(plan());
+          nextPen = o.lively ? between(0.5, 1.6) : between(2, 4);
+        } else {
+          nextPen = 0.2;
+        }
+      }
+    }
+    pens = pens.filter(function (pen) { movePen(pen, dt); return pen.phase < 3; });
+    waves = waves.filter(function (w) {
+      w.age += dt;
+      if (w.age >= w.life) return false;
+      ripple(w);
+      return true;
+    });
+    var gone = clock - LINE_FADE * 6;
+    lines = lines.filter(function (line) {
+      var k = 0;
+      while (k < line.pts.length - 1 && line.pts[k + 1].t < gone) k++;
+      if (k) line.pts.splice(0, k);
+      return line.pts.length > 1 ? line.pts[line.pts.length - 1].t >= gone : line === hand.line || pens.some(function (pen) { return pen.line === line; });
+    });
+  }
+
+  function draw(o) {
+    var c = ctx, s = dpr, n = 0, i, j, x, y, r, f, v;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.globalCompositeOperation = "source-over";
+    c.globalAlpha = 1;
+    c.clearRect(0, 0, canvas.width, canvas.height);
+
+    var since = clock - opened;
+    if (!calm && since < OPEN) {
+      var reach = (Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 60) * (1 - Math.pow(1 - since / OPEN, 3));
+      r = DOT * s;
+      for (i = 0; i < count; i++) {
+        x = ox + (i % cols) * GAP - cx;
+        y = oy + Math.floor(i / cols) * GAP - cy;
+        v = (1 - smooth(reach - 140, reach, Math.sqrt(x * x + y * y))) * dim[i];
+        if (v <= 0) continue;
+        c.globalAlpha = v;
+        c.drawImage(ring[i] ? sprite.ring : sprite.rest, (x + cx) * s - r, (y + cy) * s - r, 2 * r, 2 * r);
+      }
+      c.globalAlpha = 1;
+    } else if (grid.style.opacity === "0") {
+      grid.style.opacity = "";
+    }
+
+    r = (DOT + 0.7) * s;
+    for (i = 0; i < count; i++) {
+      var moved = pushX[i] * pushX[i] + pushY[i] * pushY[i] > 0.04;
+      if (ink[i] + light[i] < 0.012 && tip[i] < 0.012 && !moved) continue;
+      active[n++] = i;
+      if (moved) {
+        x = (ox + (i % cols) * GAP) * s;
+        y = (oy + Math.floor(i / cols) * GAP) * s;
+        c.drawImage(sprite.black, x - r, y - r, 2 * r, 2 * r);
+      }
+    }
+
+    if (o.line) {
+      c.lineCap = "butt";
+      c.lineJoin = "round";
+      c.strokeStyle = LIT;
+      lines.forEach(function (line) {
+        var pts = line.pts;
+        for (var k = 0; k < pts.length - 1; k += 4) {
+          var stop = Math.min(pts.length - 1, k + 4), mid = pts[Math.min(stop, k + 2)];
+          var alpha = 0.3 * Math.exp(-(clock - mid.t) / LINE_FADE) * (0.4 + 0.6 * mid.p) * (line.hero ? 1 : dimAt(mid.x, mid.y) * edgeAt(mid.y));
+          if (alpha < 0.01) continue;
+          c.globalAlpha = alpha;
+          c.lineWidth = (0.6 + 2.2 * mid.p) * s;
+          c.beginPath();
+          c.moveTo(pts[k].x * s, pts[k].y * s);
+          for (var q = k + 1; q <= stop; q++) c.lineTo(pts[q].x * s, pts[q].y * s);
+          c.stroke();
+        }
+      });
+    }
+
+    for (j = 0; j < n; j++) {
+      i = active[j];
+      x = (ox + (i % cols) * GAP + pushX[i]) * s;
+      y = (oy + Math.floor(i / cols) * GAP + pushY[i]) * s;
+      v = Math.min(1.3, ink[i] + light[i]);
+      f = Math.min(1, tip[i]);
+      c.globalAlpha = 1;
+      if (pushX[i] * pushX[i] + pushY[i] * pushY[i] > 0.04) {
+        r = DOT * s;
+        c.globalAlpha = dim[i];
+        c.drawImage(ring[i] ? sprite.ring : sprite.rest, x - r, y - r, 2 * r, 2 * r);
+      }
+      if (v > 0.012) {
+        r = DOT * (1 + 1.4 * Math.min(1, v)) * s;
+        c.globalAlpha = Math.min(1, v);
+        c.drawImage(sprite.lit, x - r, y - r, 2 * r, 2 * r);
+      }
+      if (f > 0.03) {
+        r = DOT * (1.3 + 1.5 * f) * s;
+        c.globalAlpha = Math.min(1, f * 1.3);
+        c.drawImage(sprite.accent, x - r, y - r, 2 * r, 2 * r);
+      }
+    }
+
+    c.globalCompositeOperation = "lighter";
+    for (j = 0; j < n; j++) {
+      i = active[j];
+      f = tip[i];
+      v = ink[i];
+      if (f < 0.05 && v < 0.08) continue;
+      x = (ox + (i % cols) * GAP + pushX[i]) * s;
+      y = (oy + Math.floor(i / cols) * GAP + pushY[i]) * s;
+      if (v >= 0.08) {
+        r = 9 * s;
+        c.globalAlpha = 0.16 * Math.min(1, v);
+        c.drawImage(sprite.shine, x - r, y - r, 2 * r, 2 * r);
+      }
+      if (f >= 0.05) {
+        r = 12 * (0.6 + 0.4 * f) * s;
+        c.globalAlpha = 0.45 * Math.min(1, f);
+        c.drawImage(sprite.halo, x - r, y - r, 2 * r, 2 * r);
+      }
+    }
+    pens.forEach(function (pen) {
+      if (pen.phase !== 1) return;
+      r = (12 + 10 * pen.p) * s;
+      c.globalAlpha = (0.25 + 0.35 * pen.p) * (pen.hero ? 1 : dimAt(pen.x, pen.y));
+      c.drawImage(sprite.halo, pen.x * s - r, pen.y * s - r, 2 * r, 2 * r);
+    });
+
+    c.globalCompositeOperation = "source-over";
+    pens.forEach(function (pen) {
+      if (pen.phase !== 1) return;
+      r = (1.6 + 1.4 * pen.p) * s;
+      c.globalAlpha = 0.9 * (pen.hero ? 1 : dimAt(pen.x, pen.y));
+      c.drawImage(sprite.accent, pen.x * s - r, pen.y * s - r, 2 * r, 2 * r);
+    });
+    c.globalAlpha = 1;
+    return n;
+  }
+
+  function frame(now) {
+    raf = 0;
+    if (!alive || !visible) { last = 0; return; }
+    if (!sized) sized = layout();
+    if (!sized) { raf = requestAnimationFrame(frame); return; }
+    var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+    last = now;
+    clock += dt;
+    shift();
+    var o = options();
+    paints(o.accent);
+    step(dt, o);
+    var lit = draw(o);
+    if (calm && !lit && !waves.length && !hand.down && hand.seen < 0.01) { last = 0; return; }
+    raf = requestAnimationFrame(frame);
+  }
+  function wake() {
+    if (!raf && alive && visible) raf = requestAnimationFrame(frame);
+  }
+
+  function local(e) {
+    var box = canvas.getBoundingClientRect();
+    var x = e.clientX - box.left, y = e.clientY - box.top;
+    return { x: x, y: y, inside: x >= 0 && y >= 0 && x <= box.width && y <= box.height };
+  }
+  function weightOf(e, x, y) {
+    if (e.pointerType === "pen" && e.pressure > 0) return e.pressure;
+    var time = Math.max(1, e.timeStamp - hand.t), speed = Math.hypot(x - hand.x, y - hand.y) / time * 1000;
+    var goal = Math.min(1, Math.max(0.22, 1.1 - speed / 1500));
+    return hand.p + (goal - hand.p) * 0.3;
+  }
+  function onMove(e) {
+    if (e.pointerType === "touch") return;
+    if (hand.down && e.pointerId === hand.id) {
+      var list = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
+      if (!list.length) list = [e];
+      list.forEach(function (one) {
+        var at = local(one), p = weightOf(one, at.x, at.y);
+        stroke(hand.x, hand.y, at.x, at.y, hand.p, p);
+        if (hand.line) hand.line.pts.push({ x: at.x, y: at.y, p: p, t: clock });
+        hand.x = at.x;
+        hand.y = at.y;
+        hand.p = p;
+        hand.t = one.timeStamp;
+      });
+    } else {
+      var spot = local(e);
+      hand.x = spot.x;
+      hand.y = spot.y;
+      hand.t = e.timeStamp;
+    }
+    hand.over = local(e).inside;
+    wake();
+  }
+  function onDown(e) {
+    if (e.button !== 0) return;
+    var at = local(e);
+    wave(at.x, at.y, 130, 0.45, 1);
+    if (e.pointerType !== "touch") {
+      hand.down = true;
+      hand.id = e.pointerId;
+      hand.x = at.x;
+      hand.y = at.y;
+      hand.t = e.timeStamp;
+      hand.over = true;
+      hand.p = e.pointerType === "pen" && e.pressure > 0 ? e.pressure : 0.6;
+      hand.line = { pts: [{ x: at.x, y: at.y, p: hand.p, t: clock }] };
+      lines.push(hand.line);
+      stamp(at.x, at.y, hand.p);
+      try { canvas.setPointerCapture(e.pointerId); } catch (ignored) {}
+    }
+    wake();
+  }
+  function onUp(e) {
+    if (e.pointerId !== hand.id) return;
+    hand.down = false;
+    hand.line = null;
+    hand.id = -1;
+  }
+  function onLeave() { hand.over = false; }
+
+  window.addEventListener("pointermove", onMove, { passive: true });
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("pointercancel", onUp);
+  window.addEventListener("blur", onLeave);
+  document.documentElement.addEventListener("pointerleave", onLeave);
+  canvas.addEventListener("pointerdown", onDown);
+  root.addEventListener("focusin", wake);
+  root.addEventListener("focusout", wake);
+
+  var resized = function () { sized = false; wake(); };
+  var sizeWatch = window.ResizeObserver ? new ResizeObserver(resized) : null;
+  if (sizeWatch) {
+    sizeWatch.observe(canvas);
+    Array.prototype.forEach.call(root.querySelectorAll("[data-grid-quiet], [data-grid-anchor], [data-grid-frame], [data-grid-snap]"), function (el) {
+      sizeWatch.observe(el.hasAttribute("data-grid-anchor") ? el.parentElement : el);
+    });
+  } else {
+    window.addEventListener("resize", resized);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resized);
+  var viewWatch = window.IntersectionObserver ? new IntersectionObserver(function (entries) {
+    visible = entries[entries.length - 1].isIntersecting;
+    wake();
+  }) : null;
+  if (viewWatch) viewWatch.observe(canvas);
+  canvas.gridRemeasure = function () {
+    if (!alive || !sized) return;
+    layout();
+    wake();
+  };
+  canvas.gridEdge = function (top, depth) {
+    var next = top == null || !(depth > 0) ? null : { top: top, depth: depth };
+    var key = next ? Math.round(next.top) + " " + Math.round(next.depth) : "";
+    if (key === edgeKey) return;
+    edgeKey = key;
+    edge = next;
+    if (alive && count) { paintPaper(); wake(); }
+  };
+  canvas.gridUnderline = function (el) {
+    if (calm || !alive || !sized || !el) return;
+    var line = el.querySelector("[data-grid-line]"), at = line && spot(line, true), head = spot(el, true);
+    if (!head || !head.w) return;
+    pens.push(flourish({ left: head.x, right: head.x + head.w, y: at ? at.y : head.y + head.h * 0.8, h: head.h }, false));
+    nextPen = Math.max(nextPen, 2.2);
+    wake();
+  };
+  wake();
+
+  return function stop() {
+    alive = false;
+    canvas.gridUnderline = canvas.gridRemeasure = canvas.gridEdge = null;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    window.removeEventListener("pointermove", onMove);
+    window.removeEventListener("pointerup", onUp);
+    window.removeEventListener("pointercancel", onUp);
+    window.removeEventListener("blur", onLeave);
+    document.documentElement.removeEventListener("pointerleave", onLeave);
+    canvas.removeEventListener("pointerdown", onDown);
+    root.removeEventListener("focusin", wake);
+    root.removeEventListener("focusout", wake);
+    snaps.forEach(function (el) { el.style.transform = ""; el.gridShift = null; });
+    if (sizeWatch) sizeWatch.disconnect(); else window.removeEventListener("resize", resized);
+    if (viewWatch) viewWatch.disconnect();
+  };
+};
+var makeFoot = function (scroller, ftRoom, glideTo, calm) {
+  var markEl = ftRoom.querySelector(".ft-mark"), word = ftRoom.querySelector(".ft-word");
+  var lastW = 0, inkH = 0, pen = document.createElement("canvas").getContext("2d");
+  var fit = function () {
+    var w = markEl.clientWidth;
+    if (!w) return;
+    lastW = w;
+    word.style.fontSize = "100px"; word.style.lineHeight = ""; word.style.marginTop = ""; markEl.style.height = ""; inkH = 0;
+    var at100 = word.getBoundingClientRect().width;
+    if (!(at100 > 0)) return;
+    var size = 100 * w / at100;
+    word.style.fontSize = size.toFixed(2) + "px";
+    if (!pen) return;
+    pen.font = "900 " + size.toFixed(2) + "px " + getComputedStyle(word).fontFamily;
+    var m = pen.measureText(word.textContent);
+    if (!(m.fontBoundingBoxAscent > 0) || !(m.actualBoundingBoxAscent > 0)) return;
+    var up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent, top = m.actualBoundingBoxAscent, low = Math.max(0, m.actualBoundingBoxDescent);
+    word.style.lineHeight = (up + down).toFixed(2) + "px";
+    word.style.marginTop = (top - up - 1).toFixed(2) + "px";
+    inkH = top + low + 2;
+    markEl.style.height = inkH.toFixed(2) + "px";
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
+  var onGo = function (e) {
+    var a = e.target.closest ? e.target.closest("[data-go]") : null;
+    if (!a) return;
+    var to = scroller.querySelector(a.getAttribute("data-go") === "how" ? ".hw-room" : ".ap-room");
+    if (!to) return;
+    e.preventDefault();
+    if (calm) scroller.scrollTop = to.offsetTop; else glideTo(to.offsetTop);
+  };
+  ftRoom.addEventListener("click", onGo);
+  var paint = function (s, h, w) {
+    if (markEl.clientWidth !== lastW) fit();
+    var top = ftRoom.offsetTop + markEl.offsetTop, mh = markEl.offsetHeight || 1;
+    var end = s >= scroller.scrollHeight - h - 1;
+    var p = calm || end ? 1 : Math.min(1, Math.max(0, (s + h - top) / mh));
+    word.style.transform = "translateY(" + (0.5 * (inkH || mh) * (1 - p)).toFixed(2) + "px)";
+  };
+  return { paint: paint, stop: function () { ftRoom.removeEventListener("click", onGo); } };
+};
+
+var self = this, GLIDE = 0.075;
+var calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+var scroller = null, canvas = null, foot = null, parts = [];
+var ease = function (x) { x = Math.min(1, Math.max(0, x)); return 1 - Math.pow(1 - x, 3); };
+var paint = function () {
+  if (!scroller) return;
+  var h = scroller.clientHeight, w = scroller.clientWidth, s = scroller.scrollTop;
+  var top0 = scroller.getBoundingClientRect().top;
+  for (var i = 0; i < parts.length; i++) {
+    var el = parts[i];
+    if (calm) { el.style.opacity = ""; el.style.translate = ""; continue; }
+    var at = el.getBoundingClientRect().top - top0;
+    var t = ease((h - at) / (0.2 * h));
+    el.style.opacity = t >= 1 ? "" : t.toFixed(3);
+    el.style.translate = t >= 1 ? "" : "0 " + ((1 - t) * 18).toFixed(1) + "px";
+  }
+  if (foot) foot.paint(s, h, w);
+  scroller.style.setProperty("--pv-accent", (self.props && self.props.accent) || "#D6FA4B");
+};
+var glide = { pos: 0, goal: 0, raf: 0, last: 0 };
+var tick = function (now) {
+  glide.raf = 0;
+  var dt = glide.last ? Math.min(0.05, (now - glide.last) / 1000) : 1 / 60;
+  glide.last = now;
+  var diff = glide.goal - glide.pos;
+  if (Math.abs(diff) < 0.4) { glide.pos = glide.goal; scroller.scrollTop = glide.pos; glide.last = 0; return; }
+  glide.pos += diff * (1 - Math.pow(1 - GLIDE, dt * 60));
+  scroller.scrollTop = glide.pos;
+  glide.raf = requestAnimationFrame(tick);
+};
+var glideTo = function (y) {
+  var max = scroller.scrollHeight - scroller.clientHeight;
+  if (!glide.raf) glide.pos = scroller.scrollTop;
+  glide.goal = Math.max(0, Math.min(max, y));
+  if (!glide.raf) { glide.last = 0; glide.raf = requestAnimationFrame(tick); }
+};
+var onWheel = function (e) {
+  if (calm || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  e.preventDefault();
+  var unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? scroller.clientHeight : 1;
+  glideTo((glide.raf ? glide.goal : scroller.scrollTop) + e.deltaY * unit);
+};
+var onScroll = function () {
+  if (glide.raf && Math.abs(scroller.scrollTop - glide.pos) > 3) { cancelAnimationFrame(glide.raf); glide.raf = 0; glide.last = 0; }
+  paint();
+};
+var tries = 0;
+var begin = function () {
+  scroller = document.querySelector(".pv-scroller");
+  canvas = document.getElementById("dot-field");
+  var grid = document.getElementById("dot-grid");
+  if (!scroller || !canvas || !grid) { if (tries++ < 60) self.retry = requestAnimationFrame(begin); return; }
+  parts = Array.prototype.slice.call(scroller.querySelectorAll(".pv-sec"));
+  scroller.addEventListener("scroll", onScroll, { passive: true });
+  scroller.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("resize", paint);
+  foot = makeFoot(scroller, scroller.querySelector(".ft-room"), glideTo, calm);
+  self.unhook = function () {
+    scroller.removeEventListener("scroll", onScroll); scroller.removeEventListener("wheel", onWheel);
+    window.removeEventListener("resize", paint);
+    if (glide.raf) cancelAnimationFrame(glide.raf);
+    if (foot) foot.stop();
+  };
+  self.repaint = paint;
+  self.poll = setInterval(paint, 300);
+  paint();
+  self.stopField = startDotField(canvas, grid, function () { var o = {}; for (var k in self.props) o[k] = self.props[k]; o.pens = false; return o; });
+};
+begin();
+
+}
+componentDidUpdate() {
+if (this.repaint) this.repaint();
+}
+componentWillUnmount() {
+if (this.retry) cancelAnimationFrame(this.retry);
+if (this.unhook) this.unhook();
+if (this.poll) clearInterval(this.poll);
+if (this.stopField) this.stopField();
+}
+}
+new Component({"activity": "Calm", "accent": "#D6FA4B", "inkLine": true}).componentDidMount();
+(function () { var s = document.querySelector(".hs-scroller, .pv-scroller"); if (s && !location.hash) s.focus({ preventScroll: true }); })();
+</script>
 </body>
 </html>
