@@ -69,8 +69,9 @@ body{overflow:hidden}
 .hs-view #dot-grid,.hs-view #dot-field{opacity:var(--dots,1)}
 .hw-view{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .hw-inner{width:100%;max-width:1600px;padding:0 max(24px,8.9vw)}
-.hw-title{margin:0;font-family:'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-weight:900;font-size:clamp(34px,4.4vw,60px);line-height:1.06;letter-spacing:-.03em;color:#ECEEE4}
-.hw-split{display:flex;align-items:flex-start;gap:clamp(40px,7vw,96px);margin-top:clamp(28px,3.8vw,52px)}
+
+.hw-title{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.hw-split{display:flex;align-items:flex-start;gap:clamp(40px,7vw,96px)}
 .hw-media{position:relative;flex:0 0 auto;width:min(42vw,640px);aspect-ratio:760/458}
 
 .hw-stage-wrap{position:absolute;inset:0;-webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,#000 86%,transparent 100%)}
@@ -82,8 +83,7 @@ body{overflow:hidden}
 .hw-slide p{margin:16px 0 0;font-family:'Source Sans 3', 'Source Sans Pro', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-weight:400;font-size:19px;line-height:1.5;color:#C4C7BA;text-wrap:pretty}
 @media (max-width:860px){
 .hw-inner{padding:0 22px}
-.hw-title{font-size:32px}
-.hw-split{flex-direction:column;align-items:stretch;gap:24px;margin-top:22px}
+.hw-split{flex-direction:column;align-items:stretch;gap:24px}
 .hw-media{width:100%}
 .hw-slide h3{font-size:24px;gap:10px}
 .hw-slide p{font-size:16px;margin-top:10px}
@@ -135,10 +135,9 @@ body{overflow:hidden}
 }
 .d2>.hw-room,.d2>.ap-room{z-index:1;background:transparent!important;pointer-events:none}
 .d2 .ap-wall{pointer-events:auto}
-.d2 .hw-title,.d2 .hw-copy,.d2 .ap-wall,.d2 .ft-col,.d2 .ft-copy,.d2 .ft-marks{position:relative;isolation:isolate}
+.d2 .hw-copy,.d2 .ap-wall,.d2 .ft-col,.d2 .ft-copy,.d2 .ft-marks{position:relative;isolation:isolate}
 .d2 .ap-note{isolation:isolate}
-.d2 .hw-title{width:fit-content}
-.d2 .hw-title::before,.d2 .hw-copy::before,.d2 .ap-wall::before,.d2 .ft-col::before,.d2 .ft-copy::before,.d2 .ft-marks::before{content:"";position:absolute;inset:-16px -22px;z-index:-1;background:rgba(0,0,0,.7);filter:blur(16px);pointer-events:none}
+.d2 .hw-copy::before,.d2 .ap-wall::before,.d2 .ft-col::before,.d2 .ft-copy::before,.d2 .ft-marks::before{content:"";position:absolute;inset:-16px -22px;z-index:-1;background:rgba(0,0,0,.7);filter:blur(16px);pointer-events:none}
 .d2 .ap-wall::before{inset:-10px 0;background:rgba(0,0,0,.55)}
 .desk-cta{transition:background-color .2s ease,color .2s ease}.desk-cta:hover,.desk-cta:focus-visible{background-color:#ECEEE4;color:#0C0D0F!important;outline:none}
 .scroll-cue{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,56px);display:flex;justify-content:center;pointer-events:none}
@@ -1095,7 +1094,7 @@ var makeHow = function (scroller, howRoom, glideTo, calm, getProps) {
   var N = 4, STEP = 0.9, TAIL = 0.4;
   var q = function (sel) { return howRoom.querySelector(sel); };
   var qa = function (sel) { return Array.prototype.slice.call(howRoom.querySelectorAll(sel)); };
-  var titleEl = q(".hw-title"), copy = q(".hw-copy"), slides = qa(".hw-slide"), media = q(".hw-media");
+  var copy = q(".hw-copy"), slides = qa(".hw-slide"), media = q(".hw-media");
   var cv = q(".hw-canvas"), ctx = cv.getContext("2d");
   var W = 760, H = 458;
   var SANS = "\"Source Sans 3\", \"Source Sans Pro\", -apple-system, system-ui, sans-serif";
@@ -1622,8 +1621,7 @@ var makeHow = function (scroller, howRoom, glideTo, calm, getProps) {
       if (fit() && cur >= 0 && !raf) render(cur, lastT);
     }
     var p = (s - howRoom.offsetTop) / h;
-    var a = ease((p + 0.85) / 0.55), b = ease((p + 0.72) / 0.55), c = ease((p + 0.8) / 0.6);
-    titleEl.style.opacity = a.toFixed(3); titleEl.style.translate = "0 " + (28 * (1 - a)).toFixed(1) + "px";
+    var b = ease((p + 0.72) / 0.55), c = ease((p + 0.8) / 0.6);
     media.style.opacity = c.toFixed(3); media.style.translate = "0 " + (40 * (1 - c)).toFixed(1) + "px";
     copy.style.opacity = b.toFixed(3); copy.style.translate = "0 " + (28 * (1 - b)).toFixed(1) + "px";
     var shown = 0;
